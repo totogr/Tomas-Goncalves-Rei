@@ -557,14 +557,11 @@ Distintos tipos de trabajo con **reglas distintas**, según su **costo de demora
 
 > Hipótesis: el equipo tiene **5 personas** (4 desarrollan, 1 se especializa en pruebas pero los demás también prueban).
 
-| 🚨 Urgente (WIP 1) | | | | | |
-| --- | --- | --- | --- | --- | --- |
-| | | | *Bug: no se pueden cancelar turnos* | | |
-
-| **Entrada** (sin límite) | **Listo para empezar** (WIP 4) | **En desarrollo** (WIP 3) | **En pruebas** (WIP 2) | **Listo para desplegar** (WIP 3) | **En producción** |
-| --- | --- | --- | --- | --- | --- |
-| Pedido de dirección: reporte por sede | Mejora: exportar reporte de ocupación | Bug: recordatorios duplicados | Pedido de recepción: filtrar agenda por profesional | | Bug: horario de verano en agendas |
-| Pedido de recepción: bloquear agenda por licencia | | Mejora: avisar al paciente si se cancela su turno | | | |
+| Carril | **Entrada** (sin límite) | **Listo para empezar** (WIP 4) | **En desarrollo** (WIP 3) | **En pruebas** (WIP 2) | **Listo para desplegar** (WIP 3) | **En producción** |
+| --- | --- | --- | --- | --- | --- | --- |
+| 🚨 **Urgente** (WIP 1) | | | 🚨 Bug: no se pueden cancelar turnos | | | |
+| **Estándar** | Pedido de dirección: reporte por sede | Mejora: exportar reporte de ocupación | Bug: recordatorios duplicados | Pedido de recepción: filtrar agenda por profesional | | Bug: horario de verano en agendas |
+| **Estándar** | Pedido de recepción: bloquear agenda por licencia | | Mejora: avisar al paciente si se cancela su turno | | | |
 
 **Por qué cada límite:**
 - **Entrada, sin límite:** es donde llegan los pedidos. Se **revisa y prioriza** periódicamente, pero no se trabaja.
