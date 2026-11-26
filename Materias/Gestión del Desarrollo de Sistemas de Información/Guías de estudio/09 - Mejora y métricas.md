@@ -54,6 +54,8 @@ Método para **no medir por medir**: primero el **objetivo**, después las **pre
 | **Change Failure Rate** | Qué % de despliegues causa fallas |
 | **Time to Restore Service** | Cuánto se tarda en recuperarse de un incidente |
 
+> 🆕 **DORA ahora tiene cinco métricas** (guía de dora.dev, actualizada en enero de 2026, que la cátedra cita para la Evaluación 2): *change lead time*, *deployment frequency* y *failed deployment recovery time* (throughput); *change fail rate* y *deployment rework rate* (inestabilidad). El *time to restore* pasó a ser *failed deployment recovery time*. Detalle en el [Resumen para la Evaluación 2](Resumen%20para%20la%20Evaluaci%C3%B3n%202.md#9-métricas-).
+
 > ⚠️ **Cuidado con las métricas:** una métrica mal elegida se vuelve un objetivo que se "juega" (Ley de Goodhart: *"cuando una medida se vuelve objetivo, deja de ser buena medida"*). Por eso DORA balancea **velocidad** (frequency, lead time) con **estabilidad** (failure rate, restore).
 
 ### DORA como balanza: velocidad ↔ estabilidad
