@@ -51,7 +51,34 @@
 | [10](#10-estimación-adaptativa-y-noestimates-) | Estimación adaptativa y #NoEstimates | 🔴 | Guía de ejercicios |
 | [11](#11-mejora-de-prácticas-y-procesos-) | Mejora continua, refinamiento y retrospectiva | 🔴 | Guía de ejercicios |
 | [12](#12-toyota-kata-) | Toyota Kata | 🟠 | Material del 23/11 (Kleer) |
-| [13](#13-otros-temas-del-programa-) | Riesgos DVF, Team Topologies, indicadores de gestión, flujo de fondos, auditoría | 🟢 | Varios |
+| [13](#13-otros-temas-del-programa-) | Indicadores y sistemas de gestión, flujo de fondos, auditoría, riesgos DVF, Team Topologies | 🟢 | Cronograma (sin material propio en el campus) y varios |
+
+### Lo que pide el cronograma, tema por tema
+
+> Cada tema que el [cronograma v0.5](../Cronograma%202C%202026.md) nombra para las clases 10 a 13, y dónde está en este resumen.
+
+| Clase | Tema del cronograma | Dónde está |
+| --- | --- | --- |
+| **10** (2/11) | Chartering, project charter | [§2](#2-charter-acta-de-constitución-y-stakeholders-) |
+| | Gestión de alcance y stakeholders | [§2](#stakeholders-interesados) y [§5](#gestión-del-alcance-moscow-y-buffering) |
+| | WBS | [§3](#3-wbs--edt-) |
+| | MoSCoW y buffering | [§5](#gestión-del-alcance-moscow-y-buffering) |
+| **11** (9/11, feriado) | Enfoques y métodos de estimación | [§4](#4-estimación-) y [§10](#10-estimación-adaptativa-y-noestimates-) |
+| | Estimación relativa | [§4](#las-técnicas) (story points) |
+| | #NoEstimates | [§10](#10-estimación-adaptativa-y-noestimates-) |
+| | Seguimiento por producto | [§5](#seguimiento-y-control) |
+| | Indicadores de gestión y de calidad | [§9](#9-métricas-) |
+| **12** (16/11) | Tablero Kanban, límites de WIP | [§7](#7-kanban-) |
+| | Diagrama de flujo acumulado (CFD) | [§7](#cómo-leer-el-diagrama-de-flujo-acumulado-cfd) |
+| | Límites de control | [§7](#límites-de-control-el-gráfico-de-control) |
+| | Kanban and Scrum (Kniberg) | [§8](#8-kanban-vs-scrum-kniberg-y-skarin-) |
+| **23/11** (feriado) | Toyota Kata: improvement kata, condición objetivo, experimentos | [§12](#12-toyota-kata-) |
+| | Indicadores y sistemas de gestión | [§9](#9-métricas-) y [§13](#indicadores-y-sistemas-de-gestión) |
+| | Control del flujo de fondos | [§13](#control-del-flujo-de-fondos) |
+| | Auditoría | [§13](#auditoría) |
+| | Gestión de la integración y de las contrataciones | [§6](#6-gestión-de-la-integración-y-de-las-contrataciones-) |
+| **13** (30/11) | Learning board y cierre del bloque de flujo | [§12](#learning-board-el-tablero-del-aprendiz) |
+| **1** (24/8) | Administración y control de proyectos: alcance, tiempos, costos y calidad | [§1](#las-cuatro-variables-alcance-tiempo-costo-y-calidad) |
 
 ### Plan de estudio: del jueves 26/11 al lunes 30/11
 
@@ -90,6 +117,15 @@
 | **Éxito** | Resultados (outcome): uso, satisfacción, negocio | Alcance, plazo y costo cumplidos | Flujo predecible y sano |
 | **Cambios** | Esperados, motor del aprendizaje | Excepcionales, por **control de cambios** | Entran cuando hay capacidad (pull) |
 | **Herramientas** | Experimentos, story map, Scrum | Charter, WBS, estimación, cronograma | Kanban, métricas de flujo, mejora continua |
+
+### Las cuatro variables: alcance, tiempo, costo y calidad
+
+La clase 1 presentó la administración de proyectos como el control de **alcance, tiempos, costos y calidad**. Están atadas (el "triángulo de hierro"):
+- si fijás **tiempo y alcance**, sube el **costo** (más gente, horas extra);
+- si fijás **tiempo y costo**, el que se ajusta es el **alcance**;
+- **si fijás los tres, se sacrifica la calidad**, y casi nunca se dice en voz alta.
+
+> 🔑 El enfoque **predictivo** intenta fijar el alcance y derivar tiempo y costo. El **ágil** fija tiempo y costo (equipo e iteraciones) y deja **variable el alcance**. Ninguno negocia la calidad a propósito.
 
 **Cuándo conviene el enfoque predictivo:**
 - alcance **estable y conocible**;
@@ -402,6 +438,48 @@ flowchart LR
 
 **Qué limitación evidencia:** el plan predictivo **asume un alcance estable**. Un cambio grande obliga a **replanificar** y **renegociar**, es **caro y lento**, y por eso el enfoque **tiende a resistir** el cambio aunque el cambio aporte valor.
 
+### Gestión del alcance: MoSCoW y buffering
+
+> Están en el cronograma de la clase 10. Ya se vieron en riesgos (clase 7), y acá se aplican al **alcance de un proyecto**.
+
+- **Gestión del alcance:** acordar **qué entra y qué no** (también lo que queda afuera, explícitamente) y **controlar que no crezca sin decisión**. El enemigo es el ***scope creep***: agregados chicos, "ya que estamos", que nadie aprueba formalmente pero que se comen el tiempo y la plata.
+- **MoSCoW** prioriza el alcance:
+  - **Must:** sin esto el proyecto no cumple su objetivo;
+  - **Should:** importante, pero hay un rodeo posible;
+  - **Could:** deseable, es lo primero que se cae;
+  - **Won't (this time):** acordado que **esta vez no** entra (y queda escrito, lo que evita discusiones).
+- **Buffering:** un **colchón explícito** para lo imprevisto:
+  - de **tiempo** (las ~10 semanas de margen hasta la campaña);
+  - de **alcance** (los *Could*: si algo se complica, se caen ellos y los *Must* llegan);
+  - de **presupuesto** (una reserva de contingencia).
+- **Cómo se relacionan:** MoSCoW **crea** el buffer de alcance. Si todo es *Must*, no hay de dónde recortar.
+
+> 🔑 Un buffer **no es inflar cada estimación** "por las dudas": esos colchones escondidos se consumen solos (ley de Parkinson: el trabajo se expande hasta llenar el tiempo disponible). Es un colchón **explícito y compartido**, y se mira **cuánto se consumió** contra cuánto se avanzó.
+
+**En el Centro de Salud Norte:**
+
+| Prioridad | Alcance |
+| --- | --- |
+| **Must** | Sacar y cancelar turnos online, agendas de recepción, agenda del día del profesional, integración con el padrón, normativa de datos de salud |
+| **Should** | Recordatorios automáticos (bajan el ausentismo, que es la justificación del proyecto, pero se pueden mandar a mano un tiempo) |
+| **Could** | Reportes de ocupación detallados (al principio alcanza con una planilla exportada) |
+| **Won't** | Teleconsulta, seguimiento de tratamientos |
+
+### Seguimiento y control
+
+> Cronograma de la clase 11: "seguimiento por producto" e "indicadores de gestión y de calidad".
+
+- **Seguimiento por producto:** el avance se mide por **entregables terminados y aceptados**, no por tareas empezadas, horas consumidas ni "% de avance" declarado.
+  - **Por qué:** el "% de avance" engaña. Un proyecto puede estar "al 90%" durante meses, porque lo último (integrar, probar, corregir) es lo más difícil de estimar.
+  - **Herramienta típica:** un gráfico ***burn-up***: el **alcance total** y lo **terminado**, en el tiempo. Muestra el avance **y también los cambios de alcance** (la línea de arriba sube).
+- **Curva en Z:** la entrega no es lineal. El primer ~20% es lento (aprendizaje, ambientes), el ~60% del medio va a ritmo sostenido y el último ~20% vuelve a ser lento (defectos, cierre). Proyectar con el ritmo del principio o del medio engaña.
+- **En el enfoque predictivo:** se compara el avance **real contra la línea base** del plan (alcance, cronograma y costo) y se decide cómo corregir. Si el desvío exige cambiar la línea base, entra por **control de cambios**.
+- **Qué seguir** (lo que se dio en clase):
+  - **producto:** satisfacción, uso por característica, resultados de negocio;
+  - **proceso:** avance y métricas de flujo y de DORA;
+  - **equipo:** satisfacción, rotación.
+- **Indicadores de gestión y de calidad:** los de gestión dicen **cuánto y qué tan rápido** se avanza; los de calidad, **qué tan bien** sale lo que se entrega. Detalle en la [§9](#9-métricas-).
+
 ---
 
 ## 6. Gestión de la integración y de las contrataciones 🟠
@@ -552,6 +630,34 @@ Distintos tipos de trabajo con **reglas distintas**, según su **costo de demora
 | **CFD** (diagrama de flujo acumulado) | Ítems por estado a lo largo del tiempo. **Si una banda se ensancha, ahí se acumula trabajo** (cuello de botella) |
 
 > 🔑 **Ley de Little:** lead time promedio ≈ WIP / throughput. Si querés bajar el lead time sin trabajar más rápido, **bajá el WIP**. (Es la razón de fondo del límite de WIP. No hace falta calcular, pero sí entender la relación.)
+
+### Cómo leer el diagrama de flujo acumulado (CFD)
+
+Eje horizontal: el **tiempo**. Eje vertical: la **cantidad acumulada** de ítems que llegaron a cada estado. Cada estado es una **banda**.
+
+| Lo que ves | Qué significa |
+| --- | --- |
+| **Distancia vertical** entre dos líneas, en un día | El **WIP** en ese estado ese día |
+| **Distancia horizontal** entre la línea de entrada y la de terminado | El **lead time** aproximado |
+| **Pendiente** de la línea de terminado | El **throughput** (más empinada = se termina más) |
+| Una banda que **se ensancha** | Se **acumula** trabajo en ese estado: cuello de botella |
+| La línea de terminado **plana** | No se está terminando nada |
+| Bandas **parejas y paralelas** | Flujo **sano y estable** |
+| La línea de entrada que sube **más rápido** que la de terminado | Entra más de lo que sale: el backlog crece y el lead time va a crecer |
+
+![CFD con bandas apiladas mostrando cuello de botella en Doing](assets/12-cfd-kanban.svg)
+
+### Límites de control: el gráfico de control
+
+- **Qué es:** un gráfico con **un punto por cada ítem terminado**: en el eje horizontal, **cuándo** se terminó; en el vertical, **cuánto tardó** (lead time o cycle time). Lleva una línea con el **promedio** y dos **límites de control**, uno superior y uno inferior, que marcan el rango de variación **esperable** del proceso.
+- **Cómo se lee:**
+  - **Puntos dentro de los límites:** variación **común**, propia del sistema. **No conviene reaccionar a cada punto**: si se quiere mejorar, hay que **cambiar el sistema** (WIP, políticas, refinamiento).
+  - **Puntos fuera de los límites:** variación por una **causa especial** (un ítem bloqueado por un proveedor, uno mucho más grande que el resto). **Se investiga ese caso puntual.**
+  - **Límites que se angostan con el tiempo:** el proceso se vuelve **más predecible**. Es lo que permite comprometer plazos sin estimar cada ítem ([§10](#10-estimación-adaptativa-y-noestimates-)).
+  - **Una tendencia** (los puntos suben semana a semana, aunque estén dentro): algo está cambiando en el sistema. Mirar el WIP.
+- **Para qué sirve en la gestión:** distinguir **cuándo intervenir y cuándo no**. Sin límites, cada ítem lento genera una reunión; con límites, se reacciona solo a lo que sale de lo normal.
+
+> No se pide calcular los límites (se suelen tomar como el promedio ± 3 desvíos, o con percentiles). Sí hay que **saber leerlos**.
 
 ### ✍️ Ejercicio 1 de la guía: tablero para el equipo de mantenimiento
 
@@ -854,6 +960,24 @@ flowchart LR
 - **Segundo coach:** observa la sesión de coaching y después da **feedback al coach** (no lo juzga: observaciones concretas, *"yo observé que…"*) y acuerdan **una sola** cosa en la que concentrarse en el próximo ciclo.
 - **Un buen coach:** escucha más de lo que habla, saca lo mejor del aprendiz en lugar de empujar conocimiento, da feedback frecuente y específico, y le importa de verdad el progreso del aprendiz.
 
+### Learning board: el tablero del aprendiz
+
+> El cronograma lo pone en la **clase 13** ("Learning board y cierre del bloque de flujo"). El cuadernillo de Kleer lo llama ***learner board*** y lo usa en el Coaching Kata.
+
+Es el tablero donde el aprendiz hace **visible** su Improvement Kata. El coach le hace las 5 preguntas **frente a él**, y el aprendiz lo **actualiza antes** de cada sesión. Tiene una columna por cada parte del kata:
+
+| Desafío | Condición objetivo (con fecha) | Condición actual | Obstáculos | Registro de experimentos (PDCA) |
+| --- | --- | --- | --- | --- |
+| Hacia dónde vamos a largo plazo | El próximo escalón | Cómo está hoy, con datos | La lista de lo que impide llegar (el "estacionamiento" de obstáculos); se marca el que se ataca ahora | Cada experimento: el paso, qué esperaba, qué pasó, qué aprendí |
+
+**Ejemplo con el equipo de mantenimiento:**
+
+| Desafío | Condición objetivo (en 4 semanas) | Condición actual | Obstáculos | Experimentos |
+| --- | --- | --- | --- | --- |
+| Que recepción reciba sus pedidos resueltos en días, no semanas | El 85% de los pedidos chicos sale en ≤ 4 días; ningún pedido vuelve atrás por no entenderse | Lead time de 9 días; 3 de cada 10 tarjetas vuelven desde "En pruebas" | 🎯 Pedidos sin criterios de aceptación · cola en pruebas · bugs urgentes que interrumpen | **#1:** refinar con recepción antes de empezar. *Espero:* que los retrocesos bajen a la mitad. *Pasó:* … *Aprendí:* … |
+
+> 🔑 Es la misma idea que el tablero Kanban, aplicada **a la mejora**: hacer visible el trabajo (acá, el aprendizaje) para poder conversar sobre él con datos.
+
 ### Cómo se conecta con el resto
 
 | Toyota Kata | En el resto de la materia |
@@ -874,9 +998,46 @@ flowchart LR
 | --- | --- | --- |
 | **Riesgos de producto: modelo DVF** (IDEO) | Tres dimensiones: **Deseabilidad** (que el usuario lo quiera y le sirva, incluida la usabilidad), **Factibilidad** (que se pueda construir y operar) y **Viabilidad** (que funcione para la organización). La cátedra aclara que **lo importante no es acertar la categoría** sino **cómo tratás cada riesgo**: mitigación, contingencia, transferencia o aceptación | Página del campus (sección Productos), publicada con el material de la Evaluación 2. Sirve para los **riesgos de alto nivel del charter** |
 | **Team Topologies** | Carga cognitiva, Conway, 4 tipos de equipo, 3 modos de interacción. El cronograma lo pone en el bloque de Producto | [Guía 08](08%20-%20Equipos%2C%20personas%20y%20comunicaci%C3%B3n.md), con la guía de prácticos 4 resuelta |
-| **Indicadores y sistemas de gestión** | Para el campus, "indicadores" son las slides de la **clase 8** y la **guía DORA** (sección 9) | [Guía 09](09%20-%20Mejora%20y%20m%C3%A9tricas.md) |
-| **Control del flujo de fondos y auditoría** | Están en el cronograma del 23/11, pero **no hay material específico en el campus**. Flujo de fondos: seguir ingresos y egresos del proyecto contra lo presupuestado. Auditoría: revisión **independiente** de que se hace lo que se dice | [Guía 13](13%20-%20Mejora%20de%20procesos%20II%20e%20indicadores%20%28Toyota%20Kata%29.md) |
-| **Seguimiento y control** | Curva en Z, takt time, seguimiento por producto, estimación vs. presupuesto | [Guía 11](11%20-%20Estimaciones%2C%20seguimiento%20y%20control.md) |
+| **Seguimiento y control** | Seguimiento por producto, curva en Z, burn-up. Más detalle (takt time, estimación vs. presupuesto) en la guía | [§5](#seguimiento-y-control) y [Guía 11](11%20-%20Estimaciones%2C%20seguimiento%20y%20control.md) |
+
+> ⚠️ **Los tres temas de abajo están en el cronograma del 23/11**, pero el campus **no trae material propio** sobre ellos. Para "indicadores", el campus remite a las slides de la clase 8 y a DORA. Para flujo de fondos y auditoría no hay nada: lo que sigue es la base general del tema, para poder responder si aparece.
+
+### Indicadores y sistemas de gestión
+
+- **Un indicador** es la **representación visual** de una métrica (clase 8): el número puesto en un gráfico o un semáforo, para que se lea de un vistazo.
+- **Un sistema de gestión con indicadores** es un **conjunto chico** de indicadores **conectados a los objetivos** (GQM), con una **cadencia** para mirarlos (la daily, la review, la retro, un comité mensual) y **decisiones** que salen de ellos. Sin decisiones, es un tablero decorativo.
+- **Qué conviene combinar:** indicadores de **gestión** (avance, flujo) y de **calidad**; de **resultado** (lo que ya pasó, como los incidentes del mes) y **anticipatorios** (lo que avisa antes, como el tamaño de los cambios o el tiempo de revisión de código). DORA plantea sus cinco métricas así: **anticipan** el desempeño de la organización y **reflejan** las prácticas de entrega.
+- **Los riesgos:** convertirlos en metas (Goodhart), mirar uno solo, usarlos para castigar ([§9](#9-métricas-)).
+
+### Control del flujo de fondos
+
+- **Qué es:** proyectar y seguir **cuándo sale y cuándo entra la plata** del proyecto, período por período. No alcanza con que el proyecto sea rentable al final: **hay que tener caja en el medio**.
+- **Egresos:** sueldos, licencias, infraestructura en la nube, proveedores. **Ingresos** (si somos proveedores): los cobros, que dependen del contrato.
+- **El desfase típico:** los sueldos se pagan **todos los meses** y el cliente paga **por hitos** o **al final**. Esos meses de diferencia hay que **financiarlos**.
+- **Cómo cambia según el contrato** ([§6](#6-gestión-de-la-integración-y-de-las-contrataciones-)):
+  - **tiempo y materiales:** se factura por período, el flujo acompaña al gasto;
+  - **precio fijo:** se cobra por hitos o contra entrega. Un atraso en un hito **atrasa el cobro**;
+  - **por iteración:** cobro regular, parecido a T&M.
+- **Cómo se controla:** el **costo acumulado real contra el planificado** (suele tener forma de **curva S**: lento al inicio, rápido en el medio, lento al cierre). Comparado con el **avance real** (seguimiento por producto), dice si se gasta más de lo que se avanza.
+
+### Auditoría
+
+- **Qué es:** una revisión **independiente** (de alguien que no hizo el trabajo, interno o externo) que verifica que algo **cumple con un criterio definido**: un proceso acordado, un contrato, una norma, una regulación.
+- **Tipos:**
+  - **de proceso:** ¿se trabaja como se dijo que se iba a trabajar?
+  - **de producto o configuración:** ¿lo que se entrega es lo que se especificó y está versionado y documentado?
+  - **de cumplimiento:** ¿se cumple la regulación? En el caso: la **normativa de datos de salud** (quién accede a qué, registros de acceso).
+  - **de proyecto:** ¿el avance y el gasto que se informan son reales?
+- **Auditoría vs. retrospectiva:**
+
+| | **Retrospectiva** | **Auditoría** |
+| --- | --- | --- |
+| Quién | El **propio equipo** | Alguien **independiente** |
+| Para qué | **Aprender y mejorar** | **Verificar cumplimiento** y dar garantía a terceros |
+| Contra qué | Lo que el equipo quiere mejorar | Un **criterio** externo o acordado |
+| Resultado | Acciones de mejora | Hallazgos y no conformidades |
+
+- **En un contexto ágil** no desaparece: conviene que sea **continua y automatizada** (registros de despliegue, pruebas, trazabilidad entre historias y cambios), en lugar de una revisión grande al final.
 
 ---
 
@@ -935,6 +1096,18 @@ flowchart LR
 
 | | |
 | --- | --- |
+| **Variación común** (gráfico de control) | **Causa especial** |
+| Dentro de los límites, propia del sistema | Fuera de los límites |
+| Para mejorar, se cambia el sistema | Se investiga el caso puntual |
+
+| | |
+| --- | --- |
+| **Seguimiento por producto** | **Seguimiento por tareas / % de avance** |
+| Entregables terminados y aceptados | Tareas empezadas, horas consumidas |
+| Muestra el avance real | "Estamos al 90%" durante meses |
+
+| | |
+| --- | --- |
 | **Push** | **Pull** |
 | Se empuja trabajo según el plan | Se toma trabajo cuando hay lugar |
 
@@ -972,6 +1145,9 @@ flowchart LR
 - ❌ **Criticar una métrica sin proponer otra.** En la Evaluación 1, "no sirve" solo valía a medias. Proponé una alternativa **atada a un objetivo** (GQM).
 - ❌ **Mirar una sola métrica.** Siempre poné otra **en tensión** (velocidad con estabilidad).
 - ❌ **Decir que DORA tiene "4 métricas".** La guía actual tiene **cinco** (se sumó *deployment rework rate*, y el MTTR pasó a ser *failed deployment recovery time*).
+- ❌ **Reaccionar a cada ítem lento.** Si está dentro de los límites de control, es variación común: se mejora el sistema, no se persigue el caso.
+- ❌ **Medir el avance por "% hecho" o por horas consumidas.** Se mide por **entregables terminados y aceptados**.
+- ❌ **Un buffer escondido en cada estimación.** El buffer es **explícito y compartido**, y se sigue cuánto se consumió.
 - ❌ **Retro con diez acciones.** Una o dos, con responsable y revisables.
 - ❌ **Condición objetivo = el desafío.** La condición objetivo es el **próximo escalón**, no la meta final.
 - ❌ **Coach que da la solución.** El coach pregunta para que el aprendiz aprenda el patrón.
@@ -1001,6 +1177,12 @@ flowchart LR
 15. Los ítems vuelven desde "En pruebas" a "En desarrollo". Planteá una hipótesis de mejora con su forma de evaluarla.
 16. Escribí las 5 preguntas del Coaching Kata y explicá por qué la quinta no es "¿para cuándo lo tenés?".
 17. ¿Qué diferencia hay entre la condición objetivo y el desafío? Dalo con un ejemplo de tu TP.
+18. En un CFD, la banda "En pruebas" se ensancha y la línea de terminado se aplana. ¿Qué está pasando y qué harías?
+19. En el gráfico de control, un pedido tardó 25 días y el límite superior es 12. Otro tardó 10. ¿A cuál le prestás atención y por qué?
+20. Armá el learning board de una mejora que quieras hacer en tu forma de estudiar.
+21. Clasificá con MoSCoW el alcance de un proyecto que elijas y explicá dónde está el buffer.
+22. ¿Por qué un proyecto rentable puede quedarse sin plata en el medio? ¿Qué tiene que ver el tipo de contrato?
+23. ¿En qué se diferencian una auditoría y una retrospectiva?
 
 ---
 
