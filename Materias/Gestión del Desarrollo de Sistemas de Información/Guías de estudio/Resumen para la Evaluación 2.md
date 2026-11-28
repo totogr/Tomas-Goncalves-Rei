@@ -9,6 +9,8 @@
 > - el material del 23/11: **Toyota Kata** (cuadernillo de Kleer) e **indicadores** (slides de la clase 8 y la guía DORA de las **cinco** métricas);
 > - la página **Riesgos de producto: modelo DVF**.
 >
+> Además, se cruzó con los **apuntes de un alumno de 1C 2026** (Notion público, "Práctica para el segundo parcial", ver [Material extra](../Material%20extra/README.md)). Su contenido ya estaba en las guías 08 a 13; lo que este resumen no tenía (método Kanban y STATIK, takt time y Monte Carlo, por qué y qué mejorar, indicadores anticipatorios) se sumó acá, y sus errores están marcados con ⚠️.
+>
 > Los PDF del campus no se suben al repo: acá va todo resumido con palabras propias.
 
 **Leyenda:**
@@ -51,7 +53,7 @@
 | [10](#10-estimación-adaptativa-y-noestimates-) | Estimación adaptativa y #NoEstimates | 🔴 | Guía de ejercicios |
 | [11](#11-mejora-de-prácticas-y-procesos-) | Mejora continua, refinamiento y retrospectiva | 🔴 | Guía de ejercicios |
 | [12](#12-toyota-kata-) | Toyota Kata | 🟠 | Material del 23/11 (Kleer) |
-| [13](#13-otros-temas-del-programa-) | Indicadores y sistemas de gestión, flujo de fondos, auditoría, riesgos DVF, Team Topologies | 🟢 | Cronograma (sin material propio en el campus) y varios |
+| [13](#13-otros-temas-del-programa-) | Indicadores y sistemas de gestión, flujo de fondos, auditoría, riesgos DVF, Team Topologies, repaso de equipos | 🟢 | Cronograma (sin material propio en el campus) y varios |
 
 ### Lo que pide el cronograma, tema por tema
 
@@ -117,6 +119,10 @@
 | **Éxito** | Resultados (outcome): uso, satisfacción, negocio | Alcance, plazo y costo cumplidos | Flujo predecible y sano |
 | **Cambios** | Esperados, motor del aprendizaje | Excepcionales, por **control de cambios** | Entran cuando hay capacidad (pull) |
 | **Herramientas** | Experimentos, story map, Scrum | Charter, WBS, estimación, cronograma | Kanban, métricas de flujo, mejora continua |
+| **Equipo** | **Estable**: se queda con el producto y aprende el dominio | **Temporal**: se arma para el proyecto y se disuelve al terminar | Estable |
+| **Plata** | **"En escalera"**: inversiones chicas que devuelven valor desde temprano | **"Pozo"**: se invierte todo y el valor llega recién con la entrega final | Costo continuo, valor en cada entrega |
+
+> ⚠️ Los apuntes de 1C 2026 asocian "proyecto" con "cascada basada en el PMI". El **PMBOK no prescribe cascada**: desde la 6.ª edición incorpora enfoques adaptativos, y la 7.ª se organiza en principios y dominios de desempeño. Lo que la materia llama "proyecto" es el **enfoque predictivo**, que el PMBOK describe como una de las opciones.
 
 ### Las cuatro variables: alcance, tiempo, costo y calidad
 
@@ -586,6 +592,37 @@ Cubre todo lo que el equipo **no hace por sí mismo**: un proveedor que desarrol
 
 > Kniberg ordena los métodos por **cuántas reglas prescriben**: RUP (más de 120), XP (13), Scrum (9), **Kanban (3)**, "hacé lo que quieras" (0). **Menos reglas no es mejor ni peor**: es una herramienta más adaptable que obliga a decidir más cosas.
 
+### El método Kanban: principios, prácticas y STATIK 🟠
+
+> Esto no está en el material del campus de este cuatrimestre, pero la cátedra lo dio en 1C 2026 (apuntes de un alumno, [guía 12](12%20-%20Gesti%C3%B3n%20por%20flujo%20-%20Kanban.md)). Es la versión "completa" del método (David Anderson); las tres reglas de Kniberg son el núcleo.
+
+**Tres principios de gestión del cambio:** Kanban no pide una transformación de golpe.
+1. **Empezar con lo que se hace hoy**: se dibuja el proceso actual tal como es, sin cambiar roles ni nombres.
+2. **Acordar buscar la mejora con cambios evolutivos**: pasos chicos y seguidos, no un *big bang*.
+3. **Fomentar el liderazgo en todos los niveles**: cualquiera puede proponer una mejora, no solo el jefe.
+
+**Seis prácticas** (cada una está desarrollada en las subsecciones de abajo):
+
+| Práctica | Qué es | En este resumen |
+| --- | --- | --- |
+| **Visualizar** | El trabajo del conocimiento es invisible: el tablero lo muestra | [El tablero](#el-tablero-flu-kan1) |
+| **Limitar el WIP** | Tope de ítems por estado | [El límite de WIP](#el-límite-de-wip-flu-kan2) |
+| **Gestionar el flujo** | Mirar dónde se traba el trabajo y actuar sobre la causa | [Métricas del flujo](#las-métricas-del-flujo) y [CFD](#cómo-leer-el-diagrama-de-flujo-acumulado-cfd) |
+| **Hacer explícitas las políticas** | Reglas visibles y acordadas: cuándo algo está "listo", quién mueve, cómo se prioriza | [El tablero](#el-tablero-flu-kan1) |
+| **Bucles de retroalimentación** | Reuniones con cadencia: daily frente al tablero, revisión del servicio, retro | [Mejora](#11-mejora-de-prácticas-y-procesos-) |
+| **Mejorar colaborativamente, evolucionar experimentalmente** | Cambios como experimentos con hipótesis; si no funciona, se vuelve atrás sin daño | [Mejora](#11-mejora-de-prácticas-y-procesos-) y [Toyota Kata](#12-toyota-kata-) |
+
+**STATIK** (*Systems Thinking Approach to Introducing Kanban*): los pasos para diseñar el sistema Kanban de un servicio. Sirve como **guion para el ejercicio del tablero**:
+
+| Paso | Pregunta | En el equipo de mantenimiento del Centro de Salud Norte |
+| --- | --- | --- |
+| 1. **Insatisfacción** | ¿Qué molesta, adentro y afuera? | Recepción se queja de que los pedidos tardan; el equipo vive apagando incendios |
+| 2. **Demanda** | ¿Qué piden, quién y por dónde? | Bugs, pedidos chicos de recepción, cambios normativos, urgencias de producción |
+| 3. **Capacidad** | ¿Cuánto y qué tan rápido entregamos hoy? | Throughput y lead time de las últimas semanas |
+| 4. **Flujo de trabajo** | ¿Por qué estados pasa un pedido? | Entrada → Listo para empezar → En desarrollo → En pruebas → En producción |
+| 5. **Clases de servicio** | ¿Qué tipos de pedido se tratan distinto? | Urgente, fecha fija, estándar, intangible |
+| 6. **Diseño del sistema** | Tablero, límites, políticas, métricas y reuniones | El tablero del [ejercicio 1](#-ejercicio-1-de-la-guía-tablero-para-el-equipo-de-mantenimiento) |
+
 ### El tablero (FLU-KAN.1)
 
 - **Las columnas son los estados reales del proceso**, no roles ni personas: "En pruebas", no "Tester"; "En desarrollo", no "Juan".
@@ -618,6 +655,8 @@ Distintos tipos de trabajo con **reglas distintas**, según su **costo de demora
 | **Fecha fija** | Un cambio que exige una norma desde el 1/3 | Se empieza con tiempo según su fecha |
 | **Estándar** | Pedido de recepción, mejora | Por orden de prioridad (FIFO dentro de la prioridad) |
 | **Intangible** | Deuda técnica, actualizar librerías | Cuando hay capacidad, con un cupo reservado |
+
+> ⚠️ Los apuntes de 1C 2026 solo nombran la urgente y dicen que "puede ignorar el límite de WIP". Son **cuatro clases**, y la urgente no ignora el límite a voluntad: tiene **su propio carril y su propia regla**, acordados antes de que llegue el urgente.
 
 ### Las métricas del flujo
 
@@ -791,6 +830,19 @@ DORA pasó de las **cuatro** métricas originales a **cinco**, agrupadas en dos 
 
 **Recordá de la clase 8:** **métrica** = la definición formal de la variable; **medición** = el acto de tomar el valor; **indicador** = su representación visual. Una métrica tiene **nombre, escala, valor más positivo, forma de medición y estadístico de agregación**.
 
+**Para qué se usan:** caracterizar una parte de la realidad, mejorar procesos o prácticas, comparar contra lo esperado, controlar el avance para decidir qué hacer y analizar la calidad. **Nunca para premiar o castigar personas.**
+
+**Indicadores que anticipan** (*leading*): avisan **antes** de que el problema llegue al cliente.
+
+| Indicador | Qué anticipa |
+| --- | --- |
+| **Tiempo de revisión de código** que crece | Que la entrega se va a frenar |
+| **Tamaño de los cambios** (*pull requests*) grandes | Integraciones difíciles, más fallos y demoras |
+| **Estabilidad de los requisitos** baja | Retrabajo |
+| **Tasa de retrabajo** (tarjetas que vuelven) | Problemas de calidad que todavía no explotaron |
+
+**Indicadores de calidad técnica:** defectos encontrados **después** de entregar, cobertura de las pruebas automatizadas, tiempo de recuperación ante fallas, adopción de prácticas como TDD o integración continua.
+
 ### ✍️ Ejercicio 1 de la guía: "tickets cerrados por persona por semana, mínimo 8"
 
 - **Tipo:** de **gestión** (mide cantidad de salida). No dice nada de calidad.
@@ -838,6 +890,31 @@ DORA pasó de las **cuatro** métricas originales a **cinco**, agrupadas en dos 
 
 > 🔑 **A menor costo de cambiar y mayor incertidumbre, menos sentido tiene estimar en detalle por adelantado.** Si cambiar de rumbo es barato, conviene empezar, aprender y ajustar. Si es caro (un edificio, un contrato cerrado), conviene pensar y estimar antes.
 
+### Pronosticar con datos: takt time, Monte Carlo y percentiles 🟠
+
+> No se pide calcular, pero sí **entender qué dice un P85** y por qué no se compromete el promedio. Lo dio la cátedra en 1C 2026 ([guía 11](11%20-%20Estimaciones%2C%20seguimiento%20y%20control.md)).
+
+- **Takt time** (en esta materia): el **tiempo promedio entre dos entregas** sucesivas. Si el equipo entrega un ítem cada 1,7 días en promedio, 20 ítems llevan **unos 33 días**.
+  > ⚠️ En manufactura, el takt time es otra cosa: el ritmo que **exige la demanda** (tiempo disponible ÷ unidades pedidas). Los apuntes de 1C 2026 mezclan las dos definiciones. Para el examen, usá la de la materia: el tiempo **observado** entre entregas.
+- **El problema del promedio:** el takt time **varía** (a veces sale un ítem en medio día, a veces en cuatro). Comprometer "N × promedio" es comprometer una fecha que se cumple **más o menos la mitad de las veces**.
+- **Bootstrapping:** tomar los takt times **históricos** y sortear de ahí, **con reposición**, para armar futuros posibles. Supone que el futuro se parece al pasado.
+- **Simulación de Monte Carlo:** repetir ese sorteo **miles de veces**. Cada repetición da una duración posible; todas juntas forman un **histograma**.
+- **Cómo se lee:** con **percentiles**.
+  - **P50**: la mitad de las simulaciones terminó antes. Es una moneda al aire.
+  - **P85**: el 85% terminó antes (más o menos **6 de cada 7**). Es el estándar para **comprometerse**.
+- **Curva en Z:** el ritmo no es parejo (arranque lento, medio rápido, cierre lento; ver [§5](#seguimiento-y-control)). Una simulación más fina usa **una distribución de takt time para cada tramo**, en vez de una sola para todo el proyecto.
+
+**Ejemplo** (datos inventados): 15 entregas pasadas, con takt times de ½ a 4 días (promedio ≈ 1,7). Quedan **20 ítems**. Una simulación de 10.000 repeticiones dio:
+
+| Qué se informa | Días | Cómo leerlo |
+| --- | --- | --- |
+| 20 × promedio | 33 | Parece exacto, pero no dice nada del riesgo |
+| **P50** | 33 | 50% de chances de terminar en 33 días o menos |
+| **P85** | 38 | **85% de chances**: es lo que conviene comprometer |
+| P95 | 41 | Para un compromiso con penalidad alta |
+
+> 🔑 La respuesta pasa de ser **"en 33 días"** a ser **"85% de probabilidad de terminar en 38 días o menos"**. Es un compromiso **probabilístico basado en datos**, y cambia si cambian los datos: se recalcula a medida que se entrega.
+
 ### ✍️ Ejercicio 1 de la guía: "estimen las horas de cada pedido y comprométanse"
 
 - **Contexto:** mantenimiento continuo, con bugs imprevistos y pedidos **chicos y cambiantes**.
@@ -869,6 +946,34 @@ DORA pasó de las **cuatro** métricas originales a **cinco**, agrupadas en dos 
 - **FLU-MEJ.1 · La mejora es un ciclo:** **observar** el flujo (tablero, CFD, lead time) → **hipótesis** de mejora → **probar** un cambio chico → **evaluar** con datos → adoptar, ajustar o descartar → repetir. **No es una decisión de una sola vez.** Es PDCA, y es lo mismo que el Improvement Kata.
 - **FLU-MEJ.2 · El refinamiento mejora el trabajo que entra:** ítems **entendidos** (con criterios de aceptación y ejemplos), **divididos** (de tamaño manejable) y **listos**. Saltearlo trae retrabajo: tarjetas que **vuelven para atrás**, lead time más largo, pruebas que no saben contra qué probar.
 - **FLU-MEJ.3 · La retrospectiva es el motor:** se lleva **evidencia** (el tablero y las métricas, no solo sensaciones) y se sale con **pocas acciones concretas** que se revisan en la próxima.
+
+### Repaso de la clase 8: por qué y qué mejorar
+
+> De la [guía 09](09%20-%20Mejora%20y%20m%C3%A9tricas.md). Lo pedían las preguntas de práctica del segundo parcial de 1C 2026.
+
+- **Por qué mejorar:**
+  - **entropía**: si nadie interviene, los procesos se degradan solos;
+  - **no todo sale natural**: hay prácticas que hay que aprender;
+  - **aspiración**: lo que valoramos está por encima de lo que hacemos hoy;
+  - **adaptación**: el contexto cambia y lo que servía deja de servir;
+  - **aprendizaje**: siempre hay algo nuevo.
+- **Qué se puede mejorar** (objetos de mejora): procesos y prácticas, el equipo, las herramientas, el producto, la dirección, la organización y la propia conciencia de cómo trabajamos.
+- **Kaizen vs. kaikaku:**
+  - **kaizen**: mejora **continua**, pasos chicos (bajar el WIP de una columna);
+  - **kaikaku**: mejora **radical**, de golpe (automatizar todo el despliegue).
+- **Mejora de proceso vs. de producto:** la de **proceso** apunta a **cómo** se trabaja (flujo, desperdicio, calidad del trabajo); la de **producto**, a **qué** se entrega (valor, satisfacción, outcomes).
+
+**Los 7 desperdicios** (la adaptación de Mary y Tom Poppendieck al software de los desperdicios de Toyota):
+
+| Desperdicio | En el equipo de mantenimiento | Qué lo reduce |
+| --- | --- | --- |
+| **Trabajo a medio hacer** | Diez pedidos empezados, ninguno en producción | Límite de WIP |
+| **Funcionalidades extra** | Un reporte que nadie pidió | Refinar con quien pide |
+| **Reaprendizaje** | Volver a descubrir cómo se despliega cada vez | Documentar, automatizar |
+| **Traspasos** | El pedido pasa por cuatro personas antes de empezarse | Equipos multifuncionales, menos etapas |
+| **Cambio de contexto** | Saltar entre tres pedidos en el día | Límite de WIP, terminar antes de empezar |
+| **Demoras** | Esperar que alguien apruebe o pruebe | Ver la espera en el tablero, swarming |
+| **Defectos** | Bugs reabiertos | Pruebas automatizadas, Definition of Done |
 
 ### ✍️ Ejercicio 1 de la guía: ítems amontonados en "En pruebas" y pedidos que vuelven
 
@@ -998,6 +1103,7 @@ Es el tablero donde el aprendiz hace **visible** su Improvement Kata. El coach l
 | --- | --- | --- |
 | **Riesgos de producto: modelo DVF** (IDEO) | Tres dimensiones: **Deseabilidad** (que el usuario lo quiera y le sirva, incluida la usabilidad), **Factibilidad** (que se pueda construir y operar) y **Viabilidad** (que funcione para la organización). La cátedra aclara que **lo importante no es acertar la categoría** sino **cómo tratás cada riesgo**: mitigación, contingencia, transferencia o aceptación | Página del campus (sección Productos), publicada con el material de la Evaluación 2. Sirve para los **riesgos de alto nivel del charter** |
 | **Team Topologies** | Carga cognitiva, Conway, 4 tipos de equipo, 3 modos de interacción. El cronograma lo pone en el bloque de Producto | [Guía 08](08%20-%20Equipos%2C%20personas%20y%20comunicaci%C3%B3n.md), con la guía de prácticos 4 resuelta |
+| **Equipos, personas y comunicación** | Entró en la **Evaluación 1** de este cuatrimestre; en 1C 2026 caía en el segundo parcial. Lo mínimo: **teoría X** (control) vs. **Y** (autonomía, base de lo ágil); equipos **por componente** (dependencias) vs. **por funcionalidad** (de punta a punta); **alineación + autonomía** (el líder dice qué y para qué, el equipo decide cómo); **Ley de Conway** (el sistema copia la estructura de comunicación). ⚠️ Los apuntes de 1C 2026 atribuyen el "7 ± 2" al Manifiesto Ágil: **el Manifiesto no habla de tamaño de equipo** | [Guía 08](08%20-%20Equipos%2C%20personas%20y%20comunicaci%C3%B3n.md) y [Resumen para la Evaluación 1](Resumen%20para%20la%20Evaluaci%C3%B3n%201.md#91-equipos-personas-y-comunicación) |
 | **Seguimiento y control** | Seguimiento por producto, curva en Z, burn-up. Más detalle (takt time, estimación vs. presupuesto) en la guía | [§5](#seguimiento-y-control) y [Guía 11](11%20-%20Estimaciones%2C%20seguimiento%20y%20control.md) |
 
 > ⚠️ **Los tres temas de abajo están en el cronograma del 23/11**, pero el campus **no trae material propio** sobre ellos. Para "indicadores", el campus remite a las slides de la clase 8 y a DORA. Para flujo de fondos y auditoría no hay nada: lo que sigue es la base general del tema, para poder responder si aparece.
@@ -1124,6 +1230,22 @@ Es el tablero donde el aprendiz hace **visible** su Improvement Kata. El coach l
 
 | | |
 | --- | --- |
+| **P50** | **P85** |
+| La mitad de las veces se termina antes | 6 de cada 7 veces se termina antes |
+| Una moneda al aire | Lo que se compromete |
+
+| | |
+| --- | --- |
+| **Kaizen** | **Kaikaku** |
+| Continua, pasos chicos | Radical, de golpe |
+
+| | |
+| --- | --- |
+| **Takt time** (en la materia) | **Lead time** |
+| Tiempo **entre** dos entregas | Tiempo que tarda **un** pedido de punta a punta |
+
+| | |
+| --- | --- |
 | **Desafío** (Toyota Kata) | **Condición objetivo** |
 | La visión a largo plazo | El próximo escalón, alcanzable pronto |
 
@@ -1144,7 +1266,8 @@ Es el tablero donde el aprendiz hace **visible** su Improvement Kata. El coach l
 - ❌ **Calcular métricas con fórmulas.** La cátedra pide **leerlas y discutirlas**: qué incentivan y qué esconden.
 - ❌ **Criticar una métrica sin proponer otra.** En la Evaluación 1, "no sirve" solo valía a medias. Proponé una alternativa **atada a un objetivo** (GQM).
 - ❌ **Mirar una sola métrica.** Siempre poné otra **en tensión** (velocidad con estabilidad).
-- ❌ **Decir que DORA tiene "4 métricas".** La guía actual tiene **cinco** (se sumó *deployment rework rate*, y el MTTR pasó a ser *failed deployment recovery time*).
+- ❌ **Decir que DORA tiene "4 métricas".** La guía actual tiene **cinco** (se sumó *deployment rework rate*, y el MTTR pasó a ser *failed deployment recovery time*). Los apuntes de 1C 2026 todavía dicen cuatro.
+- ❌ **Comprometer el promedio** (N × takt promedio, o el P50). Se cumple la mitad de las veces. Se compromete un percentil alto (**P85**).
 - ❌ **Reaccionar a cada ítem lento.** Si está dentro de los límites de control, es variación común: se mejora el sistema, no se persigue el caso.
 - ❌ **Medir el avance por "% hecho" o por horas consumidas.** Se mide por **entregables terminados y aceptados**.
 - ❌ **Un buffer escondido en cada estimación.** El buffer es **explícito y compartido**, y se sigue cuánto se consumió.
@@ -1183,7 +1306,12 @@ Es el tablero donde el aprendiz hace **visible** su Improvement Kata. El coach l
 21. Clasificá con MoSCoW el alcance de un proyecto que elijas y explicá dónde está el buffer.
 22. ¿Por qué un proyecto rentable puede quedarse sin plata en el medio? ¿Qué tiene que ver el tipo de contrato?
 23. ¿En qué se diferencian una auditoría y una retrospectiva?
+24. Una simulación de Monte Carlo da P50 = 30 días y P85 = 37. La dirección pide "la fecha". ¿Qué le decís y por qué no 30?
+25. Recorré los seis pasos de STATIK para la mesa de ayuda de la facultad.
+26. Encontrá tres de los 7 desperdicios en el caso de "En pruebas" que se llena y decí qué harías con cada uno.
+27. Dá un ejemplo de mejora kaizen y uno de kaikaku para el equipo de mantenimiento.
+28. Proponé dos indicadores que avisen de un problema **antes** de que lo note el cliente.
 
 ---
 
-<sub>⚙️ Armado con el material que la cátedra publicó en el campus para la Evaluación 2 (guía de ejercicios de Proyecto y Proceso v1.0, prelecturas de las clases 10 y 12, lectura de integración y contrataciones, cuadernillo de Toyota Kata de Kleer, página del modelo DVF), el capítulo "Formalizando compromisos" de *Construcción de software: una mirada ágil* (Páez et al., EDUNTREF), la guía de métricas de DORA (dora.dev, enero de 2026) y las [guías de la materia](README.md). Las respuestas de los ✍️ son propias: no hay resolución oficial.</sub>
+<sub>⚙️ Armado con el material que la cátedra publicó en el campus para la Evaluación 2 (guía de ejercicios de Proyecto y Proceso v1.0, prelecturas de las clases 10 y 12, lectura de integración y contrataciones, cuadernillo de Toyota Kata de Kleer, página del modelo DVF), el capítulo "Formalizando compromisos" de *Construcción de software: una mirada ágil* (Páez et al., EDUNTREF), la guía de métricas de DORA (dora.dev, enero de 2026), los apuntes de un alumno de 1C 2026 (Notion público, ver [Material extra](../Material%20extra/README.md)) y las [guías de la materia](README.md). Las respuestas de los ✍️ son propias: no hay resolución oficial.</sub>
