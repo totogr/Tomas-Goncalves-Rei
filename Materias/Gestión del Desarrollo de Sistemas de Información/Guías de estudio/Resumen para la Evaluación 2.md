@@ -11,6 +11,8 @@
 >
 > Además, se cruzó con los **apuntes de un alumno de 1C 2026** (Notion público, "Práctica para el segundo parcial", ver [Material extra](../Material%20extra/README.md)). Su contenido ya estaba en las guías 08 a 13; lo que este resumen no tenía (método Kanban y STATIK, takt time y Monte Carlo, por qué y qué mejorar, indicadores anticipatorios) se sumó acá, y sus errores están marcados con ⚠️.
 >
+> ⚡ **Para la última lectura:** el [Machete para la Evaluación 2](Machete%20para%20la%20Evaluaci%C3%B3n%202.md) condensa lo indispensable en pocas páginas.
+>
 > Los PDF del campus no se suben al repo: acá va todo resumido con palabras propias.
 
 **Leyenda:**

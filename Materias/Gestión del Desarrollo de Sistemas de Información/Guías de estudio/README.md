@@ -24,6 +24,8 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 
 **[Resumen para la Evaluación 1 — Producto](Resumen%20para%20la%20Evaluaci%C3%B3n%201.md)** (lunes 26/10, recuperatorio 16/11 a las 17:00): todo el bloque de Producto (guías 02–09) en un solo archivo. Incluye las ideas que atraviesan el bloque, cada tema condensado, tablas para no confundir conceptos, casos resueltos para practicar la aplicación, errores típicos y un plan de estudio día por día.
 
+⚡ **[Machete para la Evaluación 2](Machete%20para%20la%20Evaluaci%C3%B3n%202.md)**: lo que hay que saber sí o sí, para la última lectura antes del parcial.
+
 **[Resumen para la Evaluación 2 — Proyectos y Procesos](Resumen%20para%20la%20Evaluaci%C3%B3n%202.md)** (lunes 30/11, recuperatorio 14/12): guías 10–13 armadas con el material que la cátedra subió al campus el 24/11 (guía de ejercicios de Proyecto y Proceso, prelecturas, integración y contrataciones, Kanban vs. Scrum, Toyota Kata, las cinco métricas DORA). Incluye los ejercicios de la guía de la cátedra resueltos (caso Centro de Salud Norte), tablas para no confundir, errores típicos y un plan del 26/11 al 30/11.
 
 **[Evaluaciones anteriores resueltas](Evaluaciones%20anteriores%20resueltas.md)**: la Evaluación I del 27/10/2025 transcripta (sin nombres), con el formato del examen y respuestas modelo. Es el mejor simulacro.
