@@ -25,7 +25,9 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 
 > 🎯 **Primer parcial (miércoles 4/11):** entra **de la 01 a la 12** (la cátedra dijo que la clase #11 de capas 5, 6 y 7 es lo último que entra).
 
-### 🎓 Para el final
+### 🎓 Para el segundo parcial y el final
+
+**[Resumen para el segundo parcial](Resumen%20para%20el%20segundo%20parcial.md)** — **empezá por acá**. La cátedra avisó que el segundo parcial es **un mini dimensionamiento de una red**: el resumen arranca con el método en 8 pasos y una empresa con 3 sucursales resuelta de punta a punta (ancho de banda, WAN, LAN, WiFi, IP y QoS). Después condensa **MPLS, WiFi, RAN, NFV e IoT**, con ejercicios de diseño para practicar.
 
 **[Preguntas de final resueltas](Preguntas%20de%20final%20resueltas.md)**: los finales del 01/07/26 y 06/07/26 y todas las preguntas de final que circulan, con respuesta modelo, qué priorizar y los errores de las resoluciones que andan dando vueltas. Entra **todo el programa**: lo del parcial más **MPLS (14), WiFi (15), RAN (16), NFV ampliado (10) e IoT (13)**.
 

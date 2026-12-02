@@ -19,6 +19,10 @@ Material de **terceros** (otros alumnos de la cátedra Volpi / Giorgi / Llasat),
 - **Las diapositivas del 1C 2026:** ya tenemos las de la cursada actual. De la de WiFi se usó solo la lámina de diseño **TIA TSB-162-A**, que la versión 2026 ya no trae (en la [guía 15](../Gu%C3%ADas%20de%20estudio/15%20-%20Redes%20WiFi.md)).
 - **El TP de 1C 2026** ("Red WAN regional para 5 sucursales", en `tp/` del repo de pedrociliberto): tiene los nombres y padrones del grupo. Se tomaron solo la consigna y el método (topología en malla parcial, MPLS principal + VPN IPsec de respaldo gestionadas con SD-WAN, OSPF con costo por ancho de banda), con palabras propias, en la [guía 14](../Gu%C3%ADas%20de%20estudio/14%20-%20MPLS%20y%20VPNs.md).
 - **El TP de Wi-Fi 6** (repo de c-gonzalez-a): es de otra cursada y no agrega a la guía 15.
+- **Lo revisado en FIUBA-Repos (TA048, diciembre de 2026):**
+  - un repo de la cátedra Volpi de 1C 2026 trae el `.docx` de modelos de parcial y la recopilación de finales: son **idénticos** a los que ya están en `Parciales y finales anteriores/`;
+  - otro repo de la cátedra Volpi de 1C 2026 solo enlaza a la misma Notion que ya está guardada;
+  - el resto son de la **cátedra Hamelin** (otra cátedra, con TPs de protocolos y SDN) o de cursadas viejas.
 
 ## Ojo: cosas que estas fuentes dicen mal o distinto
 
