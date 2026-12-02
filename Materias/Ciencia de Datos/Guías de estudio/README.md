@@ -23,7 +23,9 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 | 15 | [Redes recurrentes (RNN, LSTM, GRU)](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) | ✅ |
 | 16 | [IA generativa: GAN, deep fakes y Transformers](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) | ✅ |
 
-### 🎓 Para el final
+### 🎓 Para el segundo parcial y el final
+
+**[Resumen para el segundo parcial](Resumen%20para%20el%20segundo%20parcial.md)** — **empezá por acá**: todo lo posterior al primer parcial (PLN, embeddings, redes profundas, recurrentes, GAN, Transformers, LLMs y RAG) en un solo archivo. Trae lo que más se tomó en los exámenes de la cátedra, **cuatro ejercicios de Naive Bayes con Laplace resueltos**, el del lexicón, los esquemas de CNN y GAN para dibujar, cómo preparar las preguntas del TP2, un plan de 5 días y preguntas para practicar.
 
 Entra **todo el programa**: lo del parcial (guías 01 a 10 y 13) **más la segunda parte**: PLN (11), deep learning (12), embeddings (14), recurrentes (15) y Transformers (16). En la segunda parte, el profe marcó como **pregunta de examen** el **Bag of Words con Naive Bayes y Laplace** ("de examen final") y **qué define a una red recurrente**: ver [Remarcado en clase](Remarcado%20en%20clase.md). Las guías 15 y 16 suman la práctica del 19/11 (RNN contra Transformer, attention desde cero, Hugging Face). Falta el material de las teóricas del 24/11 (*ML + LLMs*) y 01/12 (*LLMs + RAG*), que todavía no está en el Drive.
 

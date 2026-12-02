@@ -71,7 +71,7 @@ flowchart TD
 
 | Red | Idea | Cómo se entrena | Uso típico |
 | --- | --- | --- | --- |
-| **RBM** (*Restricted Boltzmann Machine*) | Dos capas (visible y oculta). Se pasa la entrada **hacia adelante**, se reconstruye **hacia atrás** y se compara | Ajusta pesos y bias con **divergencia KL** hasta que la reconstrucción se parezca a la entrada | Extraer patrones **sin etiquetas** |
+| **RBM** (*Restricted Boltzmann Machine*) | Dos capas (visible y oculta). Se pasa la entrada **hacia adelante**, se reconstruye **hacia atrás** y se compara | Compara la reconstrucción con la entrada (con la **divergencia KL**, una medida entre distribuciones) y ajusta pesos y bias hasta que se parezcan. El algoritmo se llama ***Contrastive Divergence*** (Hinton) | Extraer patrones **sin etiquetas** |
 | **DBN** (*Deep Belief Network*) | **Igual que un MLP**, pero entrenada distinto: una **pila de RBM**, entrenadas de a una | 1) **No supervisado**, capa por capa: cada capa aprende **la entrada entera**. 2) Un ajuste **supervisado** con **pocos** datos etiquetados | Clasificación, imágenes |
 | **Autoencoder** | Aprende a **reproducir a la salida lo mismo que recibe** a la entrada. Tiene igual cantidad de neuronas de entrada y salida y una capa angosta en el medio | Backpropagation con una **pérdida** (*loss*) que mide cuánta información perdió al reconstruir | **Comprimir**, **reducir dimensiones** (una imagen de 28×28 = **784** píxeles a solo 30 números), **eliminar ruido**. Las RBM y DBN también sirven de autoencoders |
 | **CNN** (convolucional) | Filtros que recorren la imagen buscando patrones locales (Yann LeCun) | Backpropagation | **Visión**: dominan por completo. En 2015 una computadora superó por primera vez a un humano en reconocimiento de objetos |
