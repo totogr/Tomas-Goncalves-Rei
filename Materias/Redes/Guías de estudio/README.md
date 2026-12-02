@@ -19,8 +19,15 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 | 11 | [Datagrama IP, TCP y UDP](11%20-%20Datagrama%20IP%2C%20TCP%20y%20UDP.md) | ✅ |
 | 12 | [Capas 5, 6 y 7 — sesión, presentación y aplicación](12%20-%20Capas%205%2C%206%20y%207%20-%20Sesi%C3%B3n%2C%20Presentaci%C3%B3n%20y%20Aplicaci%C3%B3n.md) | ✅ |
 | 13 | [IoT y redes industriales (IIoT)](13%20-%20IoT%20y%20redes%20industriales%20%28IIoT%29.md) | ✅ (para el final) |
+| 14 | [MPLS y VPNs](14%20-%20MPLS%20y%20VPNs.md) | ✅ (para el final) |
+| 15 | [Redes WiFi](15%20-%20Redes%20WiFi.md) | ✅ (para el final) |
+| 16 | [RAN — redes de acceso por radio](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md) | ✅ (para el final) |
 
 > 🎯 **Primer parcial (miércoles 4/11):** entra **de la 01 a la 12** (la cátedra dijo que la clase #11 de capas 5, 6 y 7 es lo último que entra).
+
+### 🎓 Para el final
+
+**[Preguntas de final resueltas](Preguntas%20de%20final%20resueltas.md)**: los finales del 01/07/26 y 06/07/26 y todas las preguntas de final que circulan, con respuesta modelo, qué priorizar y los errores de las resoluciones que andan dando vueltas. Entra **todo el programa**: lo del parcial más **MPLS (14), WiFi (15), RAN (16), NFV ampliado (10) e IoT (13)**.
 
 ### 🎯 Para el primer parcial
 
@@ -33,7 +40,7 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 
 **[Resumen simple](Resumen%20simple.md)**: los mismos temas contados sin tecnicismos, con definiciones y ejemplos cotidianos. Para leer **primero** y entender cómo funciona una red antes de memorizar números y siglas.
 
-**[Glosario de siglas](Glosario%20de%20siglas.md)**: más de 300 siglas (SDH, TDM, NFV, BGP, OSPF, OM, OS…) agrupadas por tema, con el nombre completo, una línea de qué son, un truco por tema para recordarlas y un índice alfabético. Incluye las siglas que significan dos cosas distintas (FTP, STP, ER…).
+**[Glosario de siglas](Glosario%20de%20siglas.md)**: más de 350 siglas (SDH, TDM, NFV, BGP, OSPF, OM, OS…) agrupadas por tema, con el nombre completo, una línea de qué son, un truco por tema para recordarlas y un índice alfabético. Incluye las siglas que significan dos cosas distintas (FTP, STP, ER…).
 
 **[Parciales anteriores resueltos](Parciales%20anteriores%20resueltos.md)**: las consignas de 5 modelos de parcial de la cátedra, agrupadas por tema y con la respuesta modelo, más múltiple choice para practicar. 🆕 Arriba de todo, los dos parciales de esta cursada (2C 2026), con el ejercicio nuevo de **dimensionar el ancho de banda de una sede**.
 

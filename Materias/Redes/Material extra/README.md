@@ -16,8 +16,9 @@ Material de **terceros** (otros alumnos de la cátedra Volpi / Giorgi / Llasat),
 
 **No se guardó:**
 - **La sección "Cátedra Hamelin" de la Notion:** es **otra cátedra**, con otro temario (Wireshark, subnetting, fragmentación).
-- **Las diapositivas del 1C 2026:** ya tenemos las de la cursada actual.
-- **El TP de Wi-Fi 6:** es tema del integrador, no del parcial.
+- **Las diapositivas del 1C 2026:** ya tenemos las de la cursada actual. De la de WiFi se usó solo la lámina de diseño **TIA TSB-162-A**, que la versión 2026 ya no trae (en la [guía 15](../Gu%C3%ADas%20de%20estudio/15%20-%20Redes%20WiFi.md)).
+- **El TP de 1C 2026** ("Red WAN regional para 5 sucursales", en `tp/` del repo de pedrociliberto): tiene los nombres y padrones del grupo. Se tomaron solo la consigna y el método (topología en malla parcial, MPLS principal + VPN IPsec de respaldo gestionadas con SD-WAN, OSPF con costo por ancho de banda), con palabras propias, en la [guía 14](../Gu%C3%ADas%20de%20estudio/14%20-%20MPLS%20y%20VPNs.md).
+- **El TP de Wi-Fi 6** (repo de c-gonzalez-a): es de otra cursada y no agrega a la guía 15.
 
 ## Ojo: cosas que estas fuentes dicen mal o distinto
 
@@ -26,6 +27,9 @@ Material de **terceros** (otros alumnos de la cátedra Volpi / Giorgi / Llasat),
 | Hamming de "1011" → "1010011" (docx, modelo 5) | Con la convención de la cátedra (K1 K2 M3 K4 M5 M6 M7), 1011 se codifica **0110011**. El ejemplo de la PPT: se transmite **1101001**, se recibe **1101011** → error en la posición **6** |
 | Alcance de la multimodo "400–500 m" (docx) o "550 m" (Notion) | Depende de la velocidad y del tipo de OM: en la tabla de la PPT (40G a 400G) va de **70 a 440 m**. Para el parcial: multimodo = **cientos de metros**, monomodo = **kilómetros** |
 | La disponibilidad del pilar "Disponibilidad de red" es "mayor a 99,9%" (apuntes 1C 2026) | En la PPT 2026 dice **mayor a 99,99%** |
+| Diseño WiFi TSB-162-A: celdas de "18,3 m² (60 pies cuadrados)" (PPT de 1C 2026, repo y Notion) | Son celdas de **60 × 60 pies = 18,3 m × 18,3 m** |
+| Notion, v-RAN: "BNFs" sobre servidores "x86 o Risk" | **VNFs** sobre x86 o **RISC** |
+| Notion, TCP vs. UDP: encabezado UDP "de 16 bits" | La cabecera UDP mide **8 bytes** (4 campos de 16 bits) |
 | Ubica MPLS como protocolo de capa 2 | Es de **capa 2,5**: la etiqueta va **entre** la cabecera de capa 2 y la de capa 3 |
 | Notion: PoE "Tipo 4" de 90–100 W | En la PPT son **90 W** (802.3bt Type 4 / Power over HDBaseT). La escala completa: **15 W** (Type 1, 802.3af) · **30 W** (Type 2, 802.3at, PoE+) · **60 W** (Type 3, 802.3bt) · **90 W** (Type 4) |
 | T1 = 1,536 Mbps (PPT 02) | 24 × 64 kbps = 1,536 Mbps es la **carga útil**; la línea T1 completa son **1,544 Mbps** (con los bits de trama). Para el parcial alcanza con "≈ 1,5 Mbps" |

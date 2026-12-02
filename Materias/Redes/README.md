@@ -30,10 +30,15 @@ Las PPTs son de la cátedra (Ing. Marcelo E. Volpi, Ing. Lucas Giorgi, Ing. Vane
 | 11 | Datagrama IP, TCP y UDP | ✅ |
 | 12 | Protocolos de capas 5, 6 y 7 (sesión, presentación y aplicación) | ✅ (clase #11 de 2026) |
 | 13 | IoT y redes industriales (IIoT): LoRaWAN, Modbus, HART, PROFINET, MQTT, OPC UA | ✅ (clase #12 BIS de 2026, tema de final) |
+| 14 | MPLS: etiquetas, VRF, L2VPN y L3VPN, MPLS vs. SD-WAN | ✅ (clase #13 de 2026, tema de final) |
+| 15 | Redes WiFi: WiFi 4 a 7, MIMO, OFDMA, beamforming, diseño (TSB-162-A) | ✅ (clase #14 de 2026, tema de final) |
+| 16 | RAN: de 1G a 5G, RAN en OSI, D-RAN, C-RAN, Open RAN y v-RAN | ✅ (clase #15 de 2026, tema de final) |
 
 > 🎯 **Primer parcial (miércoles 4/11):** entra del tema **01 al 12**. La clase #11 (capas 5, 6 y 7) es lo último que entra. Para estudiar: [Resumen simple](Gu%C3%ADas%20de%20estudio/Resumen%20simple.md) (para entender), [Resumen para el parcial](Gu%C3%ADas%20de%20estudio/Resumen%20para%20el%20parcial.md) y [Parciales anteriores resueltos](Gu%C3%ADas%20de%20estudio/Parciales%20anteriores%20resueltos.md).
 
-> Las PPTs con sufijo **`b`** son las versiones ampliadas de la cursada 2026. La **`08b`** (clase #9) trae por primera vez el material de **Sistemas Autónomos, BGP y OSPF**, que antes solo estaba en el resumen de [`Resúmenes/`](Res%C3%BAmenes/). La **`11b`** (clase #10) es la de **Protocolos de capa 4 (TCP y UDP)**, y la **`12`** (clase #11) la de **Protocolos de capas 5, 6 y 7**.
+> Las PPTs con sufijo **`b`** son las versiones ampliadas de la cursada 2026. La **`08b`** (clase #9) trae por primera vez el material de **Sistemas Autónomos, BGP y OSPF**, que antes solo estaba en el resumen de [`Resúmenes/`](Res%C3%BAmenes/). La **`11b`** (clase #10) es la de **Protocolos de capa 4 (TCP y UDP)**, y la **`12`** (clase #11) la de **Protocolos de capas 5, 6 y 7**. La **`10b`** (clase #16) amplía NFV: planos de gestión, control y datos, MANO, edge/fog y NFV con IA.
+
+> 🎓 **Final:** entra todo el programa (01 a 16). Para estudiar: [Preguntas de final resueltas](Gu%C3%ADas%20de%20estudio/Preguntas%20de%20final%20resueltas.md).
 
 ## Estructura
 
@@ -54,10 +59,14 @@ Redes/
 │   ├── 08 - Protocolo de Capa 3 - Internet Protocol (IP).pdf
 │   ├── 08b - IP, Sistemas Autónomos y Routing BGP-OSPF (ampliación 2026).pdf
 │   ├── 10 - NFV - Virtualización de Funciones de Red.pdf
+│   ├── 10b - NFV (ampliación 2026).pdf
 │   ├── 11 - Datagrama IP, TCP y UDP.pdf
 │   ├── 11b - Capa 4 TCP y UDP (ampliación 2026).pdf
 │   ├── 12 - Protocolos Capa 5, 6 y 7 - Sesión, Presentación y Aplicación.pdf
-│   └── 13 - IoT y Redes Industriales (IIoT).pdf
+│   ├── 13 - IoT y Redes Industriales (IIoT).pdf
+│   ├── 14 - MPLS (Multiprotocol Label Switching).pdf
+│   ├── 15 - Infraestructura de Redes WiFi.pdf
+│   └── 16 - RAN - Radio Access Network.pdf
 ├── Resúmenes/
 │   └── Clase 07-11 - Enrutamiento Dinámico (BGP y OSPF).pdf
 └── Material extra/

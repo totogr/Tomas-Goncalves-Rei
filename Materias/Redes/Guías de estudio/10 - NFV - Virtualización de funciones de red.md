@@ -2,6 +2,7 @@
 
 > 🧩 **Guía de estudio para llegar a la clase con el tema masticado.**
 > Basada en la PPT 10 de la cátedra (*NFV — Virtualización de Funciones de Red*) y el temario del plan de estudios.
+> 🆕 Ampliada con la PPT de la clase **#16** de 2026 (guardada como `10b`): planos de gestión, control y datos, MANO, funciones de red de un operador, edge/fog/cloud y NFV con IA. Ver la sección [Ampliación 2026](#-ampliación-2026-clase-16-nfv-en-la-red-del-operador). Entra en el **final** (en el del 06/07/26 se pidió "explicar NFV y su relación con SD-WAN", y en el del 01/07/26, "orquestación e IaaS").
 
 ---
 
@@ -97,10 +98,7 @@ Pregunta tomada: *"Desarrolle los 4 hitos del factor tecnológico de la integrac
 | Funciones | Cajas físicas | **VNF** (*Virtual Network Functions*): vRouter, vFirewall, vLoad Balancer, vVPN, vIMS/vEPC/v5G |
 | Resultado | Más costo, menos flexibilidad, escalabilidad limitada | Despliegue **rápido y escalable**, **automatización y orquestación**, menor costo |
 
-> De otras cursadas (puede aparecer): a las VNF las administra el marco **MANO** (*Management and Orchestration*). Tiene tres partes:
-> - **NFVO**, el orquestador de servicios;
-> - **VNFM**, que gestiona el ciclo de vida de cada VNF;
-> - **VIM**, que gestiona la infraestructura (OpenStack, Kubernetes).
+> A las VNF las administra el marco **MANO** (*Management and Orchestration*), que la PPT de 2026 ya incluye: ver [MANO](#mano-quién-administra-las-vnf-).
 >
 > **SD-WAN** es una WAN definida por software, consecuencia directa de NFV/SDN.
 
@@ -133,6 +131,113 @@ Cada paso suma algo:
 
 ---
 
+## 🆕 Ampliación 2026 (clase #16): NFV en la red del operador
+
+La PPT de la clase #16 repasa lo anterior y lo lleva a la red de un operador: **cómo se gestiona** una red hecha de software.
+
+### De la voz al software (recap)
+
+| Etapa | Red | Lema |
+| --- | --- | --- |
+| **Voice driven** | **TDM**, redes de voz legacy | *De circuitos…* |
+| **Data driven** | Redes de transporte, acceso y backbone sobre **IP, MPLS, Ethernet, 5G** | *…a paquetes…* |
+| **Deterministic driven** | **Plataformas** de cómputo, almacenamiento y nube; virtualización, orquestación y automatización | *…a plataformas inteligentes* |
+
+**Deterministic driven** quiere decir que el comportamiento de la red es **predecible**: latencia, *jitter* y pérdidas **bajo control** (QoS garantizada). Las decisiones de migrar, orquestar o aprovisionar las toman **políticas y modelos predefinidos**, así que el resultado es **consistente y repetible**.
+
+### Del hardware dedicado a los contenedores en la nube
+
+| Modelo | Pila (de abajo hacia arriba) | Comentario |
+| --- | --- | --- |
+| **Función dedicada** | Hardware → SO del host → entorno → aplicación | Metal desnudo, una función por equipo |
+| **Máquinas virtuales** | Hardware → **hipervisor** → VM con **su propio SO** → app | Modelo heredado |
+| **Contenedores en VM** | Hardware → hipervisor → SO → **contenedores** → apps | Modelo heredado |
+| **Contenedores en la nube** | Hardware → **SO de nube** (host) → contenedores → apps | **Metal desnudo** otra vez, pero orquestado |
+
+- **Kubernetes:** orquesta **contenedores**: despliegue, escalado y gestión automáticos.
+- **OpenStack:** **sistema operativo de nube** de código abierto. Gestiona cómputo, almacenamiento y red; se usa como **IaaS**.
+- **Microservicios:** la aplicación partida en componentes chicos y desacoplados. Los contenedores lo hicieron práctico (arrancan rápido y consumen poco).
+- **Edge computing:** acercar el cómputo a donde se generan los datos. Sus desafíos son los **recursos limitados**, la **baja latencia** que se exige y la **conectividad intermitente**.
+
+### Los tres planos de la red, más el de gestión 🔴
+
+| Plano | Qué hace | Ejemplos |
+| --- | --- | --- |
+| **Gestión** | Cómo **operan** la red las personas y las herramientas | Interfaces de usuario, **CLI**, **API REST**, **SNMP** |
+| **Control** | La **señalización** entre equipos: decide los caminos | **Distribuido** (OSPF, BGP) o **centralizado** (OpenFlow, OVSDB, es decir, SDN) |
+| **Datos** | **Mueve** los paquetes de verdad | Tablas IP, IPv6, OVS-DP, **DPDK**, BPF, tablas de ruteo |
+
+> Control y datos ya se habían visto (ruteo, guía 09). **NFV agrega la capa de gestión** como pieza central: con miles de funciones de software, sin gestión automatizada la red es inmanejable. **Hacia abajo, más ancho de banda** (el plano de datos es el que más tráfico mueve).
+
+### Los servicios son el foco, no la red
+
+1. **Modelar el servicio:** qué recursos necesita, cómo escala, de qué depende, qué políticas y **SLA** tiene.
+2. **Ejecutarlo:** **automático** (el sistema decide cuándo, según la demanda) o **a pedido** (lo activa una persona o un flujo de trabajo).
+3. **Pedírselo a la orquestación:** Kubernetes, Ansible u OpenStack Heat **asignan recursos, configuran la red, lanzan y escalan** para cumplir el modelo.
+
+> 🔑 La automatización **no es una mejora opcional: es una necesidad**. "El **data center es el nuevo core** del operador."
+
+### Las funciones de un operador que se virtualizan
+
+| Función | Qué hace | Virtualizada |
+| --- | --- | --- |
+| **BNG** (*Broadband Network Gateway*) | Termina las sesiones de los suscriptores de Internet, **asigna IPs**, aplica **QoS y seguridad**, autentica y contabiliza | **vBNG** |
+| **EPC** (*Evolved Packet Core*) | El **núcleo de la red 4G/LTE**: maneja todo el tráfico de datos y señalización entre los celulares y las redes externas | **vEPC** |
+| **BBU** (*Baseband Unit*) | Procesa la señal digital de una estación base, junto con la RRU (ver la [guía 16](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md)) | **vDU / vCU** (v-RAN) |
+| **Router**, firewall, DPI, balanceador | Ruteo y seguridad | **vRouter**, **vFW**, vLB… |
+
+- **NFV es clave para 5G:** da la agilidad y la baja latencia que exige.
+- Los estándares de redes móviles los define el **3GPP** (*3rd Generation Partnership Project*): 3G (UMTS), 4G (LTE) y 5G (NR, *New Radio*).
+
+### MANO: quién administra las VNF 🔴
+
+Con **miles de VNF** repartidas entre nube pública, privada y edge, la gestión manual es imposible. Se necesita automatizar el **aprovisionamiento**, el **escalado**, la **autosanación** (*self-healing*) y la optimización de recursos. Para eso, el **ETSI** definió **MANO** (*Management and Orchestration*):
+
+| Pieza | Qué gestiona |
+| --- | --- |
+| **NFVO** (*NFV Orchestrator*) | El **ciclo de vida de los servicios** de red completos: coordina recursos y servicios |
+| **VNFM** (*VNF Manager*) | El **ciclo de vida de cada VNF**: instanciarla, escalarla, monitorearla |
+| **VIM** (*Virtual Infrastructure Manager*) | La **infraestructura** virtual: cómputo, almacenamiento y red (OpenStack, VMware, Kubernetes) |
+
+**Se integra con:**
+- **SDN**, para configurar rutas y políticas en forma dinámica;
+- **OSS/BSS**, los sistemas operativos y comerciales del operador;
+- **monitoreo y telemetría**, que alimentan al orquestador con datos en tiempo real.
+
+> 🎯 **"Orquestación e IaaS" (final 01/07/26).** La **orquestación** automatiza el aprovisionamiento, el escalado y la conexión de las cargas: en NFV es el **NFVO** dentro de MANO. **IaaS** es recibir cómputo, almacenamiento y red **como servicio**, en lugar de comprar hardware (pasar de **CAPEX a OPEX**). **OpenStack** es un ejemplo de IaaS y cumple el rol de **VIM**.
+>
+> 🎯 **"NFV y su relación con SD-WAN" (final 06/07/26).** SD-WAN es una WAN cuyo ruteo y políticas se manejan **por software** desde un controlador, sobre varios enlaces (MPLS, Internet, 4G). Es una **aplicación directa** de NFV (funciones de red como software: vRouter, vFirewall) y de SDN (control centralizado).
+
+### Edge, fog y cloud con NFV 🔴
+
+| Nivel | Cuántos | Qué hace |
+| --- | --- | --- |
+| **Cloud** | Grandes data centers | Aplicaciones globales, **analítica e IA**, **orquestación NFV**, almacenamiento masivo |
+| **Fog** | Millones de nodos (sitios regionales, **MEC**) | **VNF distribuidas**, procesamiento de baja latencia, **agrega y filtra** datos antes de subirlos |
+| **Edge** | Miles de millones de dispositivos | Dispositivos y gateways IoT: adquisición de datos, **procesamiento en tiempo real**, control local |
+
+- **Edge computing:** procesar **en el dispositivo o al lado**. Para lo **crítico en tiempo real** (seguridad industrial, control de máquinas), donde unos milisegundos importan.
+- **Fog computing:** una **capa intermedia** (gateways o servidores locales) que **junta datos de muchos sensores** antes de mandarlos a la nube. Ahorra ancho de banda y **sigue funcionando** si se corta la conexión.
+
+**Qué aporta NFV a IoT:**
+1. **Despliegue ágil:** funciones de red nuevas sin instalar hardware.
+2. **Escalabilidad dinámica** ante picos (sensores mandando datos en masa).
+3. **Segmentación (*slicing*)** para aislar tipos de dispositivos.
+4. **Procesamiento local** (edge) antes de ir a la nube.
+5. **Menos CAPEX y OPEX.**
+
+Ejemplos de VNF para IoT: **vFirewall**, vRouter/vSwitch, **vIDS/vIPS** y vLoad Balancer.
+
+### Próximos pasos: hacia redes autónomas
+
+- Más **automatización y orquestación**.
+- **De VNF a CNF** (*Cloud-native Network Functions*): funciones de red en **contenedores** en lugar de VMs.
+- Integración con **cloud y edge**.
+- **IA en la operación:** el NFVO, el VNFM y el VIM "con IA" predicen fallas, detectan anomalías y escalan solos (**AIOps**, *intent-based networking*).
+- Redes **autónomas y programables**.
+
+---
+
 ## ❓ Preguntas para autoevaluarte
 
 1. ¿Qué propone **NFV** frente al hardware de red dedicado?
@@ -144,6 +249,12 @@ Cada paso suma algo:
 7. 🎯 Desarrollá los **4 pilares** del factor tecnológico (escalabilidad, convergencia, seguridad, disponibilidad).
 8. Compará el modelo **purpose-built** con el **software-based**. ¿Qué es una **VNF**? Dá tres ejemplos.
 9. ¿Qué es el **edge computing** y por qué baja la latencia? ¿En qué se diferencia del **fog**?
+10. Nombrá los **planos de gestión, control y datos** con un ejemplo de cada uno. ¿Por qué NFV pone el foco en la gestión?
+11. ¿Qué es **MANO**? ¿Qué hacen el **NFVO**, el **VNFM** y el **VIM**?
+12. 🎯 *(Final 01/07/26)* Explicá **orquestación** e **IaaS**.
+13. 🎯 *(Final 06/07/26)* Explicá **NFV** y su relación con **SD-WAN**.
+14. ¿Qué son un **BNG** y un **EPC**? ¿Qué gana un operador al virtualizarlos?
+15. ¿Qué diferencia hay entre una **VNF** y una **CNF**?
 
 ---
 
@@ -156,4 +267,4 @@ Cada paso suma algo:
 
 ---
 
-<sub>⚙️ Guía basada en la PPT 10 de la cátedra (Volpi / Giorgi / Llasat, versión 2026 — "El Factor Tecnológico en la Evolución de las Redes"). Enriquecida con los 8 pasos de la línea evolutiva y las tres eras (VMs / Clouds / Apps).</sub>
+<sub>⚙️ Guía basada en la PPT 10 de la cátedra (Volpi / Giorgi / Llasat, versión 2026 — "El Factor Tecnológico en la Evolución de las Redes") y en la PPT de la clase #16 de 2026, *NFV – Virtualización de Funciones de Red* (guardada como `10b`), incluidas sus infografías. Enriquecida con los 8 pasos de la línea evolutiva y las tres eras (VMs / Clouds / Apps). Las preguntas de final salen de la recopilación de finales de 1C 2026.</sub>
