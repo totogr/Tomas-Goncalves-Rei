@@ -23,7 +23,11 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 | 15 | [Redes recurrentes (RNN, LSTM, GRU)](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) | ✅ |
 | 16 | [IA generativa: GAN, deep fakes y Transformers](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) | ✅ |
 
-### 🎯 Para el parcial y el recuperatorio (el parcial fue el jueves 29/10; recuperatorio el jueves 19/11)
+### 🎓 Para el final
+
+Entra **todo el programa**: lo del parcial (guías 01 a 10 y 13) **más la segunda parte**: PLN (11), deep learning (12), embeddings (14), recurrentes (15) y Transformers (16). En la segunda parte, el profe marcó como **pregunta de examen** el **Bag of Words con Naive Bayes y Laplace** ("de examen final") y **qué define a una red recurrente**: ver [Remarcado en clase](Remarcado%20en%20clase.md). Las guías 15 y 16 suman la práctica del 19/11 (RNN contra Transformer, attention desde cero, Hugging Face). Falta el material de las teóricas del 24/11 (*ML + LLMs*) y 01/12 (*LLMs + RAG*), que todavía no está en el Drive.
+
+### 🎯 Para el parcial y el recuperatorio (el parcial fue el jueves 29/10; el recuperatorio pasó al jueves 26/11)
 
 **[Machete para el parcial](Machete%20para%20el%20parcial.md)** — para **el último repaso** o buscar una definición rápida: cada tema como "si te preguntan… respondé…", con fórmulas, tablas de cierre (hiperparámetros, modelos) y las trampas de verdadero o falso. La parte del TP1 está aparte, solo en local.
 

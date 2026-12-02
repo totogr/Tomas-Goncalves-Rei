@@ -18,8 +18,12 @@
 | 15/09 | Árboles (ID3, Gini, C4.5) · Random Forest · Intro a ensambles | [06](06%20-%20%C3%81rboles%20-%20ID3%2C%20C4.5%20y%20Random%20Forest.md) · [09](09%20-%20Ensamble%20de%20modelos%20%28AdaBoost%2C%20Gradient%20Boosting%2C%20XGBoost%29.md) |
 | 29/09 | Redes neuronales · Regularización · Optimizadores · Repaso KNN/SVM | [10](10%20-%20Redes%20neuronales%20%28perceptr%C3%B3n%2C%20MLP%2C%20backpropagation%2C%20SOM%29.md) · [08](08%20-%20Clasificaci%C3%B3n%20y%20regresi%C3%B3n%20cl%C3%A1sicos%20%28K-NN%2C%20SVM%2C%20lineal%2C%20log%C3%ADstica%29.md) |
 | 06/10 | Reducción de la dimensionalidad: PCA, MDS/PCoA, t-SNE, ISOMAP | [07](07%20-%20Reducci%C3%B3n%20de%20la%20dimensionalidad.md) |
+| 🆕 13/10 | PLN: Bag of Words, Naive Bayes con Laplace, análisis de sentimientos, extracción de información | [11](11%20-%20Procesamiento%20de%20lenguaje%20natural.md) |
+| 🆕 22/10 (práctica) | PLN en la práctica: limpieza, expresiones regulares, tokenización (palabras, oraciones, subpalabras), stemming y lematización, stopwords, TF-IDF; aviso del TP2 | [11](11%20-%20Procesamiento%20de%20lenguaje%20natural.md) · [14](14%20-%20Embeddings%20%28Word2Vec%29.md) |
+| 🆕 03/11 | Redes profundas: RBM, DBN, autoencoders, convolucionales; redes recurrentes, LSTM y GRU | [12](12%20-%20Introducci%C3%B3n%20al%20aprendizaje%20profundo.md) · [15](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) |
+| 🆕 12/11 | GAN; tokens y embeddings; Transformers: atención, Q/K/V, ventana de contexto, positional encoding | [16](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) |
 
-_Faltan transcripciones del 08/09 y del 22/09 — cuando lleguen, se suman acá._
+_Faltan transcripciones del 08/09 y del 22/09, y de las teóricas posteriores al 12/11 (el 17/11 hubo paro; el 24/11 fue "ML + LLMs" y el 01/12 "LLMs + RAG"). Cuando lleguen, se suman acá._
 
 ---
 
@@ -104,6 +108,31 @@ La idea de fondo: el **overfitting** aparece cuando el modelo es muy complejo pa
 - También permite ver **correlaciones** y **clusters**.
 
 Detalle en la [guía 07](07%20-%20Reducci%C3%B3n%20de%20la%20dimensionalidad.md).
+
+### 9. Bag of Words y Naive Bayes con Laplace (13/10) — marcada como **pregunta de examen final**
+"Presten atención. Esto es pregunta de examen, de examen final."
+- **Bag of Words:** convertir un texto en números contando **cuántas veces aparece cada palabra del vocabulario**.
+  - Es una **bolsa** y no una lista ni un conjunto: **no importa el orden** (no es lista) y **las palabras se pueden repetir** (no es conjunto).
+  - **No es exclusiva de Naive Bayes:** se puede usar con Random Forest o cualquier modelo.
+- **Naive Bayes** ("ingenuo") supone que las palabras son **independientes y que su orden no importa**. Es falso ("Buenos Aires", "de troche y moche"), pero funciona.
+- **Pasos:** armar el **vocabulario** del corpus de entrenamiento → P(c) = documentos de la clase / total → P(palabra | c) con **Laplace** → multiplicar y elegir la clase de mayor valor.
+- **Laplace (*add-one*):** si una palabra del documento nuevo no apareció en entrenamiento, su probabilidad da **0** y **anula toda la multiplicatoria**. Se suma **1** a cada conteo y **|V|** (el tamaño del vocabulario) al denominador.
+- El profe aclaró que en el examen se puede hablar de "probabilidad" aunque en rigor sean **estimaciones**.
+
+Ejercicio resuelto paso a paso (Chile/Uruguay) en la guía [11](11%20-%20Procesamiento%20de%20lenguaje%20natural.md).
+
+### 10. ¿Qué define a una red recurrente? (03/11)
+"Presten atención porque esto es pregunta de examen, esto lo tienen que saber."
+- **Un bucle de retroalimentación:** la **salida vuelve a entrar** en el paso siguiente. Es un perceptrón (o una capa) con ese bucle, y nada más.
+- Para entenderla o entrenarla hay que **desplegarla en el tiempo**: la salida en *t* depende de la entrada en *t* y de la salida en *t*−1 (que a su vez dependía de *t*−2…).
+- Por eso se las llama **celdas de memoria**, aunque **no guardan nada** como una RAM: solo reciben la salida anterior.
+- **Tres usos:**
+  - **secuencia → secuencia:** clasificar un video cuadro a cuadro, predecir precios de acciones de los próximos días;
+  - **secuencia → un valor:** análisis de sentimiento (se pasa una palabra por paso y se mira solo la última salida);
+  - **un valor → secuencia:** describir una imagen (la imagen pasa antes por una convolucional).
+- **Su límite** (lo planteó un alumno y el profe lo confirmó): **no recuerdan a largo plazo**. En una reseña larga pesa más lo último que lo primero. LSTM y GRU lo solucionan **en parte**.
+
+Detalle en la guía [15](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md).
 
 ---
 
@@ -248,6 +277,33 @@ Antes de sacar un outlier, preguntarse:
 
 ---
 
+### PLN (13/10 y 22/10)
+- **Análisis de sentimientos** = minería de opiniones = análisis de subjetividad. Va más allá de clasificar texto:
+  - un producto tiene **aspectos** (en una impresora: velocidad, precio, soporte), y cada uno puede tener su propia opinión;
+  - se detectan **actitudes** (simpatía, amor, odio, deseo, valoración), que son distintas de las **emociones** (intensas y breves) y del **estado de ánimo** (suave y duradero);
+  - se usó para estimar la **confianza del consumidor** a partir de Twitter.
+- **El "pero" invalida lo anterior:** "muy bueno, pero…" suele ser una crítica negativa. Por eso importa el orden, que Bag of Words pierde.
+- **Feature engineering** es "de los temas más importantes" del trabajo con datos (22/10).
+- **No matar una mosca con una bazuca** (22/10): muchas veces una técnica simple de texto (reglas, expresiones regulares) es **más eficiente** que una red neuronal. El PLN **no empezó con ChatGPT**.
+- **Tokenización** (22/10): separar por espacios es la primera forma, pero falla con signos y palabras compuestas ("costo-beneficio" queda como uno o dos tokens según cómo se escriba). Los frameworks (NLTK, spaCy) lo hacen mejor, y **hoy lo que mejor funciona es tokenizar por subpalabras**: con un vocabulario fijo se cubre cualquier texto (se puede explorar con la librería `tiktoken`).
+- **El TP2** (22/10): clasificar textos (por ejemplo, artículos) en categorías. El camino es armar la **matriz documento-término**: una fila por texto, una columna por palabra (conteo o **TF-IDF**) y la etiqueta. Con LLMs, estimar el **costo por tokens** antes de usarlos.
+
+### Redes profundas (03/11)
+- Lo visto antes (perceptrón y MLP de hasta 3 o 4 capas) pasa a llamarse **redes superficiales**. No hay un número fijo de capas a partir del cual una red es "profunda".
+- **La idea de las redes profundas:** cada capa **ataca una parte del problema**, de lo simple a lo complejo. En una convolucional: bordes → ojos y narices → caras. En audio: fonemas → sílabas → palabras.
+- **Por qué tardaron en aparecer:** el **tiempo de entrenamiento** (las GPU lo bajaron de meses a un día) y el **desvanecimiento del gradiente**.
+- **2006–2007, Hinton:** entrenar capa por capa con **RBM** apiladas: la primera red profunda, la **Deep Belief Network**. Hinton ganó el **Nobel de Física 2024** por sus aportes a la IA.
+- **Autoencoder:** reproduce su entrada, con un **cuello** en el medio (por ejemplo, de 784 a 30 neuronas). Sirve como compresor, para **reducir dimensionalidad** y para **sacar ruido**.
+- **Redes recurrentes:** se usaron mucho al principio del auge del deep learning (voz, series de tiempo) y después las **reemplazaron los Transformers**. El desvanecimiento del gradiente se mitiga, sin desaparecer, con optimizadores como **Nesterov, RMSProp y Adam**.
+
+### Transformers (12/11)
+- **Siempre se tokeniza primero** (texto, imagen o sonido) y después se pasa a **embeddings**. "Es fundamental que sepan qué son los embeddings."
+- **Lo que el embedding no sabe:** el **orden** ("el gato comió al ratón" = "el ratón comió al gato") y el **contexto** ("banco").
+- **El bloque de atención** actualiza cada embedding con los de su contexto: E4 nuevo = E4 + la suma de los **values** de las palabras relevantes, ponderados por el **softmax** (en el ejemplo, *fluffy* y *blue* modifican a *creature*).
+- **Ventana de contexto:** hasta dónde una palabra del principio puede influir en una del final. Las conversaciones largas son **más costosas** porque el modelo reprocesa todo lo anterior, y lo que queda fuera de la ventana **se olvida**.
+
+---
+
 ## ⚠️ Ojo al repasar la grabación
 
 Algunas cosas se dijeron mal al pasar o la transcripción automática las deformó. Para el examen, quedate con esta versión:
@@ -267,8 +323,12 @@ Algunas cosas se dijeron mal al pasar o la transcripción automática las deform
 | Hamming entre "Caroline" y "Katherine" (06/10) | Hamming solo compara cadenas **del mismo largo**. El ejemplo clásico es **"karolin" → "kathrin" = 3**. |
 | t-SNE "lo propuso Hinton en 2008" (06/10) | **Van der Maaten y Hinton**, 2008. |
 | "TSNI", "Floyd Quarsal", "Majalanobis", "728 dimensiones" (transcripción) | **t-SNE**, **Floyd-Warshall**, **Mahalanobis**, **784** dimensiones (28 × 28). |
+| La RBM se entrena "con un algoritmo que se llama **KL Divergence**" (03/11) | Se entrena con **Contrastive Divergence** (CD), de Hinton. La divergencia de Kullback-Leibler (KL) es una **medida** entre distribuciones; CD es el algoritmo |
+| MNIST de 28 × 28 "tiene **750** neuronas de entrada" (03/11) | 28 × 28 = **784** |
+| "Valles naí", "Bagos Word", "plus smoothing", "Ad One" (transcripción, 13/10) | **Bayes ingenuo (Naive Bayes)**, **Bag of Words**, **Laplace smoothing** o ***add-one*** |
+| "W sub B", "matriz B" (transcripción, 12/11) | La matriz de **valores**: **W<sub>V</sub>** (y los vectores **V**) |
 | ¿PCA como semilla de t-SNE? "Podría funcionar, no sé" (06/10) | **Es práctica habitual**: scikit-learn recomienda reducir antes con PCA (a ~50 dimensiones) y `TSNE` inicializa con PCA por defecto. |
 
 ---
 
-<sub>⚙️ Armado a partir de las transcripciones de las teóricas del 18/08, 25/08, 01/09, 15/09, 29/09 y 06/10 (Rodríguez). Las transcripciones originales no se suben al repo (traen datos de los asistentes y errores del reconocimiento de voz).</sub>
+<sub>⚙️ Armado a partir de las transcripciones de las teóricas del 18/08, 25/08, 01/09, 15/09, 29/09, 06/10, 13/10, 03/11 y 12/11 y de la práctica del 22/10 (cátedra Rodríguez). Las transcripciones originales no se suben al repo (traen datos de los asistentes y errores del reconocimiento de voz).</sub>

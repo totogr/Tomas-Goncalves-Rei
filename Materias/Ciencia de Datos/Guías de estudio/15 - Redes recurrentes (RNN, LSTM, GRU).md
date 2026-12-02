@@ -3,6 +3,7 @@
 > 🧩 **Guía de estudio para llegar a la clase con el tema masticado.**
 > Fundamentada en las slides *Redes recurrentes — Procesamiento de secuencias* (Dr. Ing. Juan M. Rodríguez, unidad *11 - Deep Nets*), con el ejemplo **Robo-Shakespeare**, y en la parte de recurrentes de *Introducción a las redes de aprendizaje profundo*.
 > Teórica y práctica de la semana del **10/11** ("Redes neuronales recurrentes y generativas").
+> 🆕 Sumada la **práctica del 19/11** (notebook *RNN — entrada histórica y crítica*) y lo que el profe marcó en la teórica del **03/11**: "**qué define una red recurrente**" es **pregunta de examen**.
 
 ---
 
@@ -169,6 +170,76 @@ flowchart LR
 
 ---
 
+## 🧪 Práctica (19/11): por qué la recurrencia perdió
+
+> Notebook *I) RNN — entrada histórica y crítica* de la práctica `14 - RNN y Transformers`. Entrena una RNN, una LSTM y una GRU para **escribir el Quijote letra por letra**, y después hace la "autopsia": por qué hoy casi no se usan en lenguaje. Es la base para entender los Transformers ([guía 16](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md)).
+
+### El problema: modelos autorregresivos
+
+En lenguaje, **lo que se dice después depende de lo que se dijo antes**. Ejemplo: *"Usted tiene 16 años. Está prohibido vender alcohol a menores de 18. No puedo venderle esa botella."*
+- Un modelo es **autorregresivo** cuando **sus salidas vuelven a entrar como entradas** para predecir lo siguiente.
+- **Consecuencias:** los errores **se acumulan** a lo largo de la secuencia, y para predecir el paso *t* hace falta, de alguna forma, la información de 1 … *t*−1.
+
+### La apuesta de la RNN: resumir el pasado en una variable oculta
+
+En vez de guardar todas las palabras anteriores, la RNN las **resume** en un vector, el **estado oculto H**:
+
+$$\mathbf{H}_t = \phi(\mathbf{X}_t \mathbf{W}_x + \mathbf{H}_{t-1} \mathbf{W}_h + \mathbf{b}_h) \qquad \mathbf{O}_t = \mathbf{H}_t \mathbf{W}_o + \mathbf{b}_o$$
+
+La dependencia **H<sub>t−1</sub> → H<sub>t</sub>** es lo que la hace **recurrente**. La salida **O<sub>t</sub>** se entrena para que coincida con el próximo valor real (**X<sub>t+1</sub>**).
+
+### Las tres limitaciones 🔴
+
+| # | Limitación | Qué pasa | ¿La arreglan LSTM/GRU? |
+| --- | --- | --- | --- |
+| 1 | **Gradiente que se desvanece** | En BPTT el gradiente hacia el pasado es un **producto de muchos factores menores que 1** (tanh′ ≤ 1): cae **exponencialmente** con la distancia. La red no aprende relaciones lejanas. (El problema inverso, la **explosión**, se "tapa" con *gradient clipping*) | **Sí**, en buena parte |
+| 2 | **Serialidad** ("el verdadero asesino") | El paso *t* **no puede empezar hasta que termine el *t*−1**: es un loop sobre el tiempo. **No se paraleliza** con más GPUs; duplicar la secuencia duplica el tiempo | **No** |
+| 3 | **Cuello de botella de la compresión** | Toda la historia tiene que entrar en **un vector de tamaño fijo**. Cuanto más larga la secuencia, peor el resumen | **No** |
+
+**El caso seq2seq (traducción, ~2014):**
+- un **encoder** (una RNN) lee la oración y la comprime en **un único vector de contexto c** (normalmente, el último estado oculto);
+- un **decoder** (otra RNN) genera la traducción **solo a partir de ese vector**.
+
+Es traducir una oración entera "a través de unos cientos de números", tenga 5 o 50 palabras. La salida fue la **atención** (Bahdanau, 2014): dejar que el decoder mire **todos** los estados del encoder. Después, en 2017, se sacó la RNN del medio: ***Attention Is All You Need***.
+
+### LSTM y GRU, con sus ecuaciones
+
+La **LSTM** agrega una **celda de memoria C**, aparte del estado oculto, que funciona como una **memoria RAM continua**: tres **compuertas** (valores entre 0 y 1, de una sigmoide) deciden **cuánto** escribir, conservar y mostrar.
+
+| Compuerta | Qué decide |
+| --- | --- |
+| **I** (*input*) | Cuánto del candidato nuevo **se escribe** |
+| **F** (*forget*) | Cuánto de la memoria vieja **se conserva** |
+| **O** (*output*) | Cuánto de la memoria **se muestra** como H<sub>t</sub> |
+
+$$\mathbf{C}_t = \mathbf{F}_t \odot \mathbf{C}_{t-1} + \mathbf{I}_t \odot \tilde{\mathbf{C}}_t \qquad \mathbf{H}_t = \mathbf{O}_t \odot \tanh(\mathbf{C}_t)$$
+
+(⊙ es el producto **elemento a elemento**.)
+
+| | **I = 1** | **I = 0** |
+| --- | --- | --- |
+| **F = 1** | Mezcla lo viejo con lo nuevo | **Conserva** el valor viejo intacto |
+| **F = 0** | **Reemplaza** por lo nuevo | **Borra** la memoria |
+
+> 🔑 **Por qué la LSTM sufre menos el desvanecimiento:** la memoria **C** avanza por **sumas**, no por multiplicaciones encadenadas. El gradiente encuentra una "**autopista aditiva**" hacia el pasado.
+
+La **GRU** es la misma idea simplificada: **dos compuertas** (*update* Z y *reset* R) y **sin celda aparte**. Tiene menos parámetros, entrena más rápido y rinde parecido.
+
+### El veredicto (mismo dataset, mismos 400 pasos)
+
+| Modelo | Perplejidad (validación) | ms por paso | ¿Paralelizable en el tiempo? |
+| --- | --- | --- | --- |
+| RNN desde cero | 9,39 | 3 | No |
+| RNN de PyTorch | 7,38 | 3 | No |
+| LSTM | 7,59 | 6 | No |
+| GRU | 7,21 | 5 | No |
+| **mini-GPT** (Transformer, notebook II) | **5,14** | 48 (pero procesa todo el bloque a la vez) | **Sí** |
+
+- **Perplejidad:** qué tan "sorprendido" está el modelo por los datos que no vio. **Más baja es mejor.**
+- **Conclusión:** LSTM y GRU mejoran la memoria, pero **siguen siendo lentas, seriales y comprimiendo** todo en un vector. Un Transformer de juguete ya les gana.
+
+---
+
 ## ⚠️ Ojo con las slides
 
 | Dónde | Qué dice | Lo correcto |
@@ -190,6 +261,10 @@ flowchart LR
 9. Explicá las tres **puertas** de una LSTM. ¿Qué gana frente a una RNN simple?
 10. ¿En qué se simplifica una **GRU**?
 11. En Robo-Shakespeare, ¿cómo se arman entradas y targets a partir de **un solo texto**? ¿Para qué sirve la **temperatura**?
+12. 🎯 *(Marcada como de examen, 03/11)* ¿Qué **define** a una red recurrente? (Respuesta: un **bucle de retroalimentación**: la salida vuelve a entrar en el paso siguiente.)
+13. ¿Qué es un modelo **autorregresivo**? ¿Qué problema trae?
+14. Explicá las **tres limitaciones** de las RNN. ¿Cuál arreglan LSTM y GRU y cuáles no?
+15. ¿Qué es el **vector de contexto** de un seq2seq y por qué es un cuello de botella?
 
 ---
 

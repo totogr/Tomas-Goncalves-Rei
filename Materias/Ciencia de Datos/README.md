@@ -14,7 +14,7 @@ Los profesores van subiendo material clase a clase (slides y archivos) en **Clas
 | [`Guías de Ejercicios/`](Gu%C3%ADas%20de%20Ejercicios/) | Guías de ejercicios por tema (Pandas). |
 | [`Bibliografia/`](Bibliografia/) | Libros de referencia de la materia (Machine Learning con Scikit-Learn, Keras y TensorFlow). |
 | [`Material extra/`](Material%20extra/) | Material de terceros: parciales de años anteriores de la cátedra, apuntes y resúmenes de otros alumnos (con su fuente). Lo que sirve se vuelca, revisado, en las guías y el resumen. |
-| `Calendario 2do 2026.xlsx` | Calendario del cuatrimestre con fechas de clases y evaluaciones (versión actualizada: el **parcial pasó al jueves 29/10** por el paro del 15/10; recuperatorio 19/11). |
+| `Calendario 2do 2026.xlsx` | Calendario del cuatrimestre con fechas de clases y evaluaciones (versión de octubre: el **parcial pasó al jueves 29/10** por el paro del 15/10). ⚠️ La versión del Drive cambió el 17/11: **paro el 17/11**, **recuperatorio el jueves 26/11**, teóricas finales *ML + LLMs* (24/11) y *LLMs + RAG* (01/12), cierre de cursada el 03/12. **El 2.º recuperatorio se toma junto con la 1.ª fecha de final.** |
 
 ## Estructura
 
@@ -31,7 +31,8 @@ Ciencia de Datos/
 │   ├── 1 - Intro Pandas/ … 10 - Redes Neuronales/
 │   ├── 11 - Reducción de Dimensionalidad/
 │   ├── 12 - Intro NLP/
-│   └── 13 - Embeddings/
+│   ├── 13 - Embeddings/
+│   └── 14 - RNN y Transformers/   (RNN histórica, attention desde cero, Hugging Face I a III)
 ├── Guías de Ejercicios/
 │   └── 1 - PANDAS/
 ├── Bibliografia/
