@@ -7,6 +7,8 @@
 > - **RAN** (clase #15, [guía 16](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md));
 > - **NFV ampliado** (clase #16, [guía 10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md)).
 >
+> 📅 **Parcial: miércoles 9/12/2026.** Al día siguiente (jueves 10/12) es el de Ciencia de Datos: el plan de abajo reparte los dos.
+>
 > 🔴 **El aviso clave:** según los apuntes de clase de esta cursada, la cátedra dijo que **"el segundo parcial es hacer un mini dimensionamiento de una red"**. Por eso este resumen arranca con **cómo diseñar y dimensionar una red de punta a punta**, con un ejemplo completo resuelto. Ese ejercicio usa también temas de la primera parte (fibra, cobre, data center, IP): lo necesario está en la [sección 7](#7-lo-de-la-primera-parte-que-se-usa-en-el-diseño).
 >
 > **Se complementa con:**
@@ -29,15 +31,20 @@
 | #15 | RAN | [4](#4-ran-) | [16](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md) | 🔴 Final 01/07/26 · RAN en OSI |
 | #16 | NFV ampliado, MANO, SD-WAN | [5](#5-nfv-mano-y-sd-wan-) | [10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md) | 🔴 En **los dos** finales de 1C 2026 |
 
-### Plan de estudio (5 días)
+### Plan de estudio (del jueves 3/12 al miércoles 9/12)
 
-| Día | Qué hacer |
-| --- | --- |
-| **1** | Sección **1** completa. Rehacé el ✍️ de la [empresa con 3 sucursales](#ejemplo-resuelto-empresa-con-casa-central-y-3-sucursales-) **sin mirar**: ancho de banda, WAN, LAN, WiFi, IP y QoS |
-| **2** | Sección **7** (fibra, cobre, DC, IP y subredes) y el ✍️ del [banco de 100 empleados](Parciales%20anteriores%20resueltos.md#dimensionar-el-ancho-de-banda-de-una-sede-ejercicio-nuevo). Memorizá la [tabla de valores de referencia](#valores-de-referencia) |
-| **3** | Secciones **2 y 3** (MPLS y WiFi). Escribí sin mirar el recorrido de un paquete MPLS y la comparación WiFi 4/5/6 |
-| **4** | Secciones **4 a 6** (RAN, NFV, IoT) |
-| **5** | **Simulacro:** uno de los [ejercicios para practicar](#ejercicios-para-practicar) con reloj, más 4 preguntas teóricas de la [sección 10](#10-preguntas-para-practicar-sin-mirar) |
+| Día | 🌐 Redes (**mié 9/12**) | 📊 Ciencia de Datos (**jue 10/12**) |
+| --- | --- | --- |
+| **jue 3/12** | Sección **1** completa. Rehacé el ✍️ de la [empresa con 3 sucursales](#ejemplo-resuelto-empresa-con-casa-central-y-3-sucursales-) **sin mirar** | Secciones 1 y 2: los cuatro ✍️ de Naive Bayes a mano |
+| **vie 4/12** | Los [criterios y cuentas que suman](#criterios-y-cuentas-que-suman-puntos-) y las **notas de tu TP**: rehacé a mano el dimensionamiento de una sucursal. Después, sección **7** | Secciones 3 a 5 (lexicón ✍️, extracción, embeddings) |
+| **sáb 5/12** | Secciones **2 y 3** (MPLS y WiFi): el recorrido de un paquete MPLS y WiFi 4/5/6 sin mirar | Secciones 6 y 7 (CNN, DBN, autoencoder, RNN) |
+| **dom 6/12** | Secciones **4 a 6** (RAN, NFV, IoT) | Secciones 8 a 10 (GAN, Transformers, LLMs) |
+| **lun 7/12** | **Simulacro:** uno de los [ejercicios para practicar](#ejercicios-para-practicar) con reloj + 4 preguntas de la [sección 10](#10-preguntas-para-practicar-sin-mirar) | Las preguntas de tu TP2 |
+| **mar 8/12** | [No confundir](#8-no-confundir), [Ojo con esto](#9-ojo-con-esto-errores-típicos-y-de-las-ppts) y las preguntas de tu TP en voz alta | Un ✍️ de Naive Bayes, para no perder la mano (30 min) |
+| **mié 9/12** | 📝 **Parcial de Redes** | A la tarde: simulacro con reloj, No confundir y Ojo con esto |
+| **jue 10/12** | — | 📝 **Parcial de Ciencia de Datos** |
+
+> Los dos parciales son **seguidos**: hasta el lunes, unas **dos terceras partes del día para Redes** y el resto para Ciencia de Datos; el miércoles a la tarde, todo Ciencia de Datos. Las preguntas sobre cada TP están en notas aparte, **solo en local** (tienen datos del grupo).
 
 ---
 
@@ -83,6 +90,28 @@ Son **típicos de la industria**. Si el enunciado da otros, **usá los del enunc
 | Simultaneidad típica | **50 a 70 %** de los usuarios activos · **1 de cada 4** hablando por teléfono |
 | Margen | **20 a 30 %** para picos y crecimiento |
 | Enlaces comerciales | 10, 20, 50, 100, 200, 300, 500 Mbps, 1 Gbps |
+
+### Criterios y cuentas que suman puntos 🔴
+
+Son los que usa un diseño completo (como el del TP de la cursada). Escribí **cuál aplicás y por qué**.
+
+| Criterio | Cómo se usa | Ejemplo |
+| --- | --- | --- |
+| **Utilización máxima del 80 %** | Enlace ≥ (tráfico × margen) / **0,8**, y el comercial siguiente. Deja lugar a ráfagas y a las colas de QoS | 34,5 Mbps: un enlace de 30 quedaría al **115 %**; uno de 50, al **69 %** → **50** |
+| **Concurrencia por grupo de tráfico** | Cada servicio tiene su porcentaje de uso simultáneo, aplicado a **su** base (puestos con PC, operarios, teléfonos) | Corporativo 50 % de las PC · voz 10 % de los teléfonos (un call center, 70 %) · videoconferencia 10 % |
+| **Separar WAN de Internet** | **Salida centralizada:** todo pasa por la WAN al firewall central (más control, WAN más grande). **Salida local:** cada sede sale a Internet y la WAN solo lleva lo que va al DC. Decí cuál elegís | El ✍️ de abajo usa salida centralizada |
+| **Internet como respaldo de la WAN** | Si cae el MPLS, lo crítico pasa por **IPsec sobre Internet**: el acceso a Internet = su tráfico propio + lo crítico de la WAN (con margen) | Navegación 54,6 + crítico 18,9 = 73,5 → **100 Mbps** |
+| **La voz, con la cuenta** | G.711 con paquetes de 20 ms = **50 paquetes/s** de **218 bytes** (160 de voz + 12 RTP + 8 UDP + 20 IP + 18 Ethernet) | 50 × 218 × 8 = **87,2 kbps** por llamada |
+| **Cámaras con grabación local (NVR)** | Por la WAN solo viaja lo que se mira **en vivo** o una grabación consultada | Mandar todas las cámaras a la central multiplica el enlace sin aportar nada |
+| **Transacciones críticas** (lectores, POS, cajas) | Pocos KB: son críticas por **latencia**, no por volumen. Se protegen con **QoS y redundancia**, no con más ancho de banda | 0,05 Mbps por terminal |
+| **DSCP → EXP** | El switch marca **DSCP** en la LAN; al entrar al MPLS, los **3 bits EXP** son **los 3 primeros bits del DSCP** | Voz **46 = 101**110 → EXP **5** · 34 → 4 · 24 → 3 · 18 → 2 · 10 → 1 |
+| **Respaldos con costos OSPF** | El principal con costo bajo y cada respaldo más alto: OSPF usa el siguiente solo si cae el anterior, y vuelve solo | MPLS 10 · segundo MPLS 20 · IPsec por Internet 100 · 4G/5G 200 |
+| **Disponibilidad de caminos en paralelo** | **A = 1 − (1 − A₁)(1 − A₂)…** si las fallas son independientes. Las **causas comunes** (energía, una obra, el DC) no se cubren sumando enlaces | MPLS 99,9 % + Internet 99,5 % = **99,9995 %** (~2,6 min por año) |
+| **Horas de corte por año** | (1 − A) × 8.760 h | 99,9 % → **8,8 h** · 99,99 % → **53 min** · Tier I (99,671 %) → **28,8 h** |
+| **Presupuesto PoE** | Sumar lo que consume cada equipo y compararlo con el del switch | Teléfono ~7 W, AP ~25 W, cámara ~12 W; un switch de 48 bocas PoE+ suele dar ~740 W |
+| **UPS** | **S = P × 1,3 / 0,9** (30 % de margen, factor de potencia 0,9) y el tamaño comercial siguiente | 4.352 W → 6.286 VA → **8 kVA** |
+| **Máscaras** | **/23** si la VLAN pasa de 254 hosts · **/30** en los enlaces punto a punto | 220 puestos + 25 % = 275 → /23 (510) |
+| **L2VPN o L3VPN** | **L2VPN** (pseudowire): el MPLS es "un cable", cada enlace una /30 y **tu OSPF corre de punta a punta**. **L3VPN**: el operador rutea con **VRF** y hay que hablarle **BGP** | Con pocas sedes y ruteo propio, L2VPN es más simple |
 
 ### Ejemplo resuelto: empresa con casa central y 3 sucursales ✍️
 
