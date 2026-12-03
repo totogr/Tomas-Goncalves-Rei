@@ -1,7 +1,7 @@
 # 📗 Resumen para el segundo parcial — Ciencia de Datos
 
 > **Qué cubre:** todo lo que se vio **después del primer parcial**, que llegó hasta redes neuronales. Es decir: **lenguaje natural** (PLN), **embeddings**, **redes profundas**, **recurrentes**, **GAN** y **Transformers**, más lo que se pueda preguntar de **LLMs y RAG**.
-> La segunda instancia es la que va **junto con la 1.ª fecha de final** (calendario de la cátedra). Puede caer alguna pregunta de la primera parte: está en la [sección 12](#12-lo-de-la-primera-parte-que-puede-volver).
+> 📅 **Parcial: jueves 10/12/2026.** El día anterior (miércoles 9/12) es el de Redes: el plan de abajo reparte los dos. Puede caer alguna pregunta de la primera parte: está en la [sección 12](#12-lo-de-la-primera-parte-que-puede-volver).
 >
 > **De dónde salen las prioridades:**
 > - los **exámenes de diciembre de 2022** de la cátedra Rodríguez (13/12 y 22/12), que tomaron justamente esta segunda parte;
@@ -25,17 +25,22 @@
 | 10/11 y 12/11 | Recurrentes, GAN, deep fakes, Transformers (atención, Q/K/V) | [7](#7-redes-recurrentes-) · [8](#8-gan-y-deep-fakes-) · [9](#9-transformers-) | [15](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) · [16](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) |
 | 19/11 (práctica) | Por qué perdió la recurrencia, attention desde cero, Hugging Face | [7](#7-redes-recurrentes-) · [9](#9-transformers-) | [15](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) · [16](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) |
 | 24/11 y 01/12 | ML + LLMs · LLMs + RAG | [10](#10-llms-y-rag-) | ⚠️ Sin slides todavía |
-| — | Preguntas sobre el **TP2** | [11](#11-preguntas-sobre-el-tp2-) | `TP1 (privado)/` y el enunciado del TP2 |
+| — | Preguntas sobre el **TP2** | [11](#11-preguntas-sobre-el-tp2-) | Notas del TP2, solo en local |
 
-### Plan de estudio (5 días)
+### Plan de estudio (del jueves 3/12 al jueves 10/12)
 
-| Día | Qué hacer |
-| --- | --- |
-| **1** | Secciones **1 a 3**. Hacé a mano los **cuatro ✍️ de Naive Bayes** sin mirar la resolución. Es lo más tomado de toda la segunda parte |
-| **2** | Secciones **4 y 5**. Practicá el ejercicio del **lexicón** (sección 3) y las analogías de embeddings |
-| **3** | Secciones **6 a 8**. Dibujá de memoria el **esquema de una CNN** y el de una **GAN**, y escribí las **tres estructuras de una RNN** con un ejemplo cada una |
-| **4** | Secciones **9 y 10**. Explicá en voz alta Q/K/V, por qué √d<sub>k</sub> y la máscara. Prepará las **preguntas del TP2** (sección 11) |
-| **5** | **Simulacro:** las [preguntas para practicar](#15-preguntas-para-practicar-sin-mirar) con reloj. Después, [No confundir](#13-no-confundir) y [Ojo con esto](#14-ojo-con-esto-errores-típicos) |
+| Día | 🌐 Redes (**mié 9/12**) | 📊 Ciencia de Datos (**jue 10/12**) |
+| --- | --- | --- |
+| **jue 3/12** | Sección 1 y el ✍️ de las 3 sucursales | Secciones **1 y 2**: los **cuatro ✍️ de Naive Bayes** a mano, sin mirar la resolución |
+| **vie 4/12** | Criterios y cuentas + tu TP + sección 7 | Secciones **3 a 5**: el ✍️ del **lexicón** y las analogías de embeddings |
+| **sáb 5/12** | MPLS y WiFi | Secciones **6 y 7**: dibujá de memoria la **CNN** y escribí las **tres estructuras de una RNN** con un ejemplo cada una |
+| **dom 6/12** | RAN, NFV e IoT | Secciones **8 a 10**: el esquema de una **GAN**; Q/K/V, por qué √d<sub>k</sub> y la máscara en voz alta |
+| **lun 7/12** | Simulacro con reloj | La [sección 11](#11-preguntas-sobre-el-tp2-) con las **notas de tu TP2** |
+| **mar 8/12** | No confundir, Ojo con esto y preguntas del TP | Un ✍️ de Naive Bayes, para no perder la mano (30 min) |
+| **mié 9/12** | 📝 **Parcial de Redes** | A la tarde: [preguntas para practicar](#15-preguntas-para-practicar-sin-mirar) con reloj, [No confundir](#13-no-confundir) y [Ojo con esto](#14-ojo-con-esto-errores-típicos) |
+| **jue 10/12** | — | 📝 **Parcial de Ciencia de Datos** |
+
+> Los dos parciales son **seguidos**: hasta el lunes, unas **dos terceras partes del día para Redes** y el resto para Ciencia de Datos; el miércoles a la tarde, todo Ciencia de Datos. Las preguntas sobre cada TP están en notas aparte, **solo en local** (tienen datos del grupo).
 
 ---
 
@@ -141,6 +146,7 @@
 - **Por qué Laplace (*add-one*):** si una palabra nunca apareció en una clase, su probabilidad da **0** y **anula toda la multiplicación**. Se suma 1 a cada conteo y |V| al denominador para que siga sumando 1.
 - **Variante binarizada:** se cuenta si la palabra **aparece o no** en cada documento, no cuántas veces. En sentimientos suele andar **mejor**.
 - El profe aclaró que en el examen se puede decir "probabilidad" aunque en rigor son **estimaciones**.
+- **En scikit-learn** (`MultinomialNB`), el suavizado es el parámetro **`alpha`**: **`alpha = 1` es Laplace** (*add-one*); con `alpha < 1` se suma menos que 1 (suavizado de **Lidstone**). `fit_prior = False` usa priors **uniformes** en vez de P(c) contada.
 
 > ⚠️ **Qué es |V| si el documento de prueba trae una palabra nueva.** La cátedra **suma la palabra nueva al vocabulario** (en la slide escribe el denominador como "|V| + 1"). Lo confirma el ejercicio del desfibrilador: con esa convención da exactamente una de las opciones del choice. **En el examen, escribí qué palabras contás en el vocabulario.**
 
@@ -683,7 +689,12 @@ En **todos** los exámenes de la cátedra hubo preguntas sobre los TPs:
 - "¿Qué técnica usaste para…? Comentá los features nuevos y qué impacto tuvieron en la performance" (13/12/2022, sobre el TP2 de PLN);
 - "¿Por qué partir en train y test? ¿Qué cuidados hay en el preprocesamiento? Dá un ejemplo de los TPs" (13/12/2022 y banco 1C 2026).
 
-El TP2 de esta cursada es de **clasificación de textos** (aviso del 22/10). Tené escrito, en 5 líneas cada uno:
+El TP2 de esta cursada fue **clasificar reseñas de Amazon en español** en **negativa, neutra o positiva**, en una competencia de Kaggle con **F1 macro**. La consigna pedía:
+- **al menos dos representaciones**: Bag of Words y una alternativa (TF-IDF, Word2Vec, FastText…), **comparando** su impacto;
+- **cinco modelos**, cada uno con **búsqueda de hiperparámetros** en una porción de train: **Naive Bayes**, **Random Forest**, **XGBoost**, una **red neuronal** (se recomendaba un Transformer en español, **BETO**) y un **ensamble de al menos 3 modelos**;
+- en el reporte, los hiperparámetros elegidos y, para la red, **la arquitectura y por qué**.
+
+Tené escrito, en 5 líneas cada uno:
 
 | Tema | Qué preparar |
 | --- | --- |
@@ -701,6 +712,14 @@ El TP2 de esta cursada es de **clasificación de textos** (aviso del 22/10). Ten
 - En cambio, a los modelos lineales les sirvió **TF-IDF con bigramas**.
 - **Embeddings y TF-IDF rindieron parecido solos, pero se equivocaban en cosas distintas**, así que combinarlos en un **stacking** mejoró el resultado. El mejor modelo individual fue un **Transformer en español ajustado** (*fine-tuning*).
 - Cortar el texto después del "pero" **no funcionó**: a veces lo importante está antes.
+
+**Lo que deja un TP así, en general** (sirve para cualquier pregunta del tipo "¿qué impacto tuvo…?"):
+- **Las stop words estándar borran "no", "pero", "sin"**, y "no funciona" pasa a "funciona": en sentimientos conviene una **lista propia**.
+- **Con F1 macro, la clase chica pesa lo mismo que las grandes.** Por eso se usan **pesos balanceados** (o priors uniformes en Naive Bayes): suben el **recall** de esa clase a costa de su **precisión**.
+- **La clase "del medio" (neutra) es la difícil:** son reseñas mixtas ("bien, pero…"). Ahí la Bag of Words y los embeddings **promediados** se quedan cortos (pierden el **orden** y las **negaciones**); un **Transformer** las interpreta en **contexto**.
+- **Naive Bayes es el baseline:** segundos en CPU y unos puntos debajo del Transformer. Su techo es el **supuesto de independencia**.
+- **Un ensamble suma si los modelos se equivocan en cosas distintas** (familias y representaciones distintas). Si todos ven la misma Bag of Words, votan igual.
+- **Elegir por el test local, no por el tablero público:** el público usa la mitad del test y se mira toda la competencia; se puede sobreajustar a él.
 
 ---
 

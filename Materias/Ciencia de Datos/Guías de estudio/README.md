@@ -23,7 +23,7 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 | 15 | [Redes recurrentes (RNN, LSTM, GRU)](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) | ✅ |
 | 16 | [IA generativa: GAN, deep fakes y Transformers](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md) | ✅ |
 
-### 🎓 Para el segundo parcial y el final
+### 🎓 Para el segundo parcial (jueves 10/12) y el final
 
 **[Resumen para el segundo parcial](Resumen%20para%20el%20segundo%20parcial.md)** — **empezá por acá**: todo lo posterior al primer parcial (PLN, embeddings, redes profundas, recurrentes, GAN, Transformers, LLMs y RAG) en un solo archivo. Trae lo que más se tomó en los exámenes de la cátedra, **cuatro ejercicios de Naive Bayes con Laplace resueltos**, el del lexicón, los esquemas de CNN y GAN para dibujar, cómo preparar las preguntas del TP2, un plan de 5 días y preguntas para practicar.
 
