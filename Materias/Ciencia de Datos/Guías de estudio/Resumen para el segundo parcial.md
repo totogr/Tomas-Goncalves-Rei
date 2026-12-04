@@ -10,6 +10,8 @@
 >
 > **Se complementa con** las guías [11](11%20-%20Procesamiento%20de%20lenguaje%20natural.md), [12](12%20-%20Introducci%C3%B3n%20al%20aprendizaje%20profundo.md), [14](14%20-%20Embeddings%20%28Word2Vec%29.md), [15](15%20-%20Redes%20recurrentes%20%28RNN%2C%20LSTM%2C%20GRU%29.md) y [16](16%20-%20IA%20generativa%20-%20GAN%2C%20Deep%20Fakes%20y%20Transformers.md), que tienen el desarrollo completo.
 
+> 🟢 **¿Te perdés con las definiciones?** Leé primero el [Resumen simple para el segundo parcial](Resumen%20simple%20para%20el%20segundo%20parcial.md): los mismos temas contados como una historia, con analogías y sin tecnicismos.
+
 **Leyenda:** 🔴 = salió en exámenes o el profe dijo "esto es pregunta de examen" · 🟠 = muy probable · ✍️ = ejercicio con cuentas, resuelto.
 
 ---
