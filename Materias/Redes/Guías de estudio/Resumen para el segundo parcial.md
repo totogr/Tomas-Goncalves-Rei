@@ -16,6 +16,8 @@
 > - 📝 [**Parciales anteriores resueltos**](Parciales%20anteriores%20resueltos.md#dimensionar-el-ancho-de-banda-de-una-sede-ejercicio-nuevo): el ejercicio de ancho de banda del banco de 100 empleados;
 > - 🔤 [**Glosario de siglas**](Glosario%20de%20siglas.md): secciones 9 (MPLS), 12 (NFV), 16 (WiFi) y 17 (RAN).
 
+> 🟢 **¿Te cuesta enlazar los temas?** Leé primero el [Resumen simple para el segundo parcial](Resumen%20simple%20para%20el%20segundo%20parcial.md): todo contado como una sola historia, con los conceptos base y una analogía por tema.
+
 **Leyenda:** 🔴 = se tomó en finales o la cátedra lo marcó · 🟠 = muy probable · ✍️ = ejercicio resuelto.
 
 ---
