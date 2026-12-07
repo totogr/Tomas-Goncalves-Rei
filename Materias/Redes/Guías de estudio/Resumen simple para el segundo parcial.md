@@ -134,6 +134,18 @@ Mandar un dato es tan complejo que se reparte el trabajo en **capas**. Cada una 
 
 > 🎯 **Si te lo preguntan:** "Dimensionar es calcular el enlace de cada sede: **consumo por usuario × usuarios simultáneos**, por servicio; sumar, agregar **margen**, no superar el **80 %** de uso y **redondear al enlace comercial**. Además se elige la tecnología, el respaldo y la QoS, y se escriben los **supuestos**."
 
+> 🏫 **Así lo hace la cátedra (PPT 17), y conviene copiarle el formato:**
+> - Separa el tráfico en **4 grupos**, cada uno con su prioridad:
+>   - **corporativo IT** (ERP, CRM): **alta**;
+>   - **industrial OT** (SCADA): **crítica**;
+>   - **tiempo real** (voz y video): **alta**;
+>   - **Internet**: *best effort*, y sale **directo a Internet en cada sede**.
+> - Por grupo: usuarios a la vez × consumo. Usa **0,4 Mbps** por usuario en IT, **1,5 Mbps** en Internet y **≈ 1 Mbps** en tiempo real.
+> - Suma, agrega **30 %** y separa **lo que va por la WAN** de **lo que sale a Internet**.
+> - La central lleva la WAN más grande, porque ahí llegan todas las sucursales.
+>
+> Está completo, con sus tablas, en la [sección 1 del resumen](Resumen%20para%20el%20segundo%20parcial.md#-cómo-lo-resuelve-la-cátedra-ppt-17-).
+
 ---
 
 ## 2. Adentro del edificio: LAN y WiFi 🔴
@@ -240,6 +252,8 @@ MPLS hace exactamente eso con los paquetes:
 - La sede tiene **varios enlaces** (MPLS, Internet, 4G) y un **controlador central** decide **por cuál mandar cada cosa**: la voz por MPLS, la navegación por Internet.
 - Si un enlace **se cae o anda mal**, pasa el tráfico al otro **solo**, sin que nadie toque nada.
 - Es **la red manejada por software** (sección 6).
+- Dos palabras que usa la cátedra (PPT 18): el **underlay** son los caminos físicos (MPLS, Internet, 5G); el **overlay** es la red lógica de túneles y políticas armada encima.
+- El camino se elige **por aplicación** y según cómo anda cada enlace (latencia, *jitter*, pérdida): la voz por el de menos *jitter*, el backup por Internet. Detalle en la [sección de SD-WAN del resumen](Resumen%20para%20el%20segundo%20parcial.md#sd-wan-ppt-18-).
 
 | | **MPLS** | **VPN IPsec** | **SD-WAN** |
 | --- | --- | --- | --- |

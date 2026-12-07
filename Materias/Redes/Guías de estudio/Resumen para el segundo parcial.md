@@ -5,7 +5,8 @@
 > - **MPLS y VPNs** (clase #13, [guía 14](14%20-%20MPLS%20y%20VPNs.md));
 > - **WiFi** (clase #14, [guía 15](15%20-%20Redes%20WiFi.md));
 > - **RAN** (clase #15, [guía 16](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md));
-> - **NFV ampliado** (clase #16, [guía 10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md)).
+> - **NFV ampliado** (clase #16, [guía 10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md));
+> - 🆕 **Dimensionamiento de una red corporativa** (PPT 17: un **ejemplo resuelto por la cátedra**, en la [sección 1](#-cómo-lo-resuelve-la-cátedra-ppt-17-)) y **SD-WAN** (PPT 18, en la [sección 5](#sd-wan-ppt-18-)).
 >
 > 📅 **Parcial: miércoles 9/12/2026.** Al día siguiente (jueves 10/12) es el de Ciencia de Datos: el plan de abajo reparte los dos.
 >
@@ -26,12 +27,12 @@
 
 | Clase | Tema | Sección | Guía | Qué se tomó |
 | --- | --- | --- | --- | --- |
-| TP y avisos | **Dimensionamiento de una red** | [1](#1-el-ejercicio-de-dimensionamiento-) | [Parciales anteriores](Parciales%20anteriores%20resueltos.md#dimensionar-el-ancho-de-banda-de-una-sede-ejercicio-nuevo) | 🔴 Salió en **los dos** primeros parciales de esta cursada y es **el** segundo parcial |
+| PPT 17, TP y avisos | **Dimensionamiento de una red** | [1](#1-el-ejercicio-de-dimensionamiento-) | [Parciales anteriores](Parciales%20anteriores%20resueltos.md#dimensionar-el-ancho-de-banda-de-una-sede-ejercicio-nuevo) | 🔴 Salió en **los dos** primeros parciales de esta cursada y es **el** segundo parcial |
 | #12 BIS | IoT y redes industriales | [6](#6-iot-y-redes-industriales-) | [13](13%20-%20IoT%20y%20redes%20industriales%20%28IIoT%29.md) | 🟠 LoRa vs. LoRaWAN, 5G vs. LoRaWAN, IoT vs. IIoT |
 | #13 | MPLS y VPNs | [2](#2-mpls-y-vpns-) | [14](14%20-%20MPLS%20y%20VPNs.md) | 🔴 En **los dos** finales de 1C 2026 |
 | #14 | WiFi | [3](#3-wifi-) | [15](15%20-%20Redes%20WiFi.md) | 🔴 Final 01/07/26 · diseño por capacidad |
 | #15 | RAN | [4](#4-ran-) | [16](16%20-%20RAN%20-%20Redes%20de%20acceso%20por%20radio.md) | 🔴 Final 01/07/26 · RAN en OSI |
-| #16 | NFV ampliado, MANO, SD-WAN | [5](#5-nfv-mano-y-sd-wan-) | [10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md) | 🔴 En **los dos** finales de 1C 2026 |
+| #16 y PPT 18 | NFV ampliado, MANO, SD-WAN | [5](#5-nfv-mano-y-sd-wan-) | [10](10%20-%20NFV%20-%20Virtualizaci%C3%B3n%20de%20funciones%20de%20red.md) | 🔴 En **los dos** finales de 1C 2026 |
 
 ### Plan de estudio (del jueves 3/12 al miércoles 9/12)
 
@@ -41,8 +42,8 @@
 | **vie 4/12** | Los [criterios y cuentas que suman](#criterios-y-cuentas-que-suman-puntos-) y las **notas de tu TP**: rehacé a mano el dimensionamiento de una sucursal. Después, sección **7** | Secciones 3 a 5 (lexicón ✍️, extracción, embeddings) |
 | **sáb 5/12** | Secciones **2 y 3** (MPLS y WiFi): el recorrido de un paquete MPLS y WiFi 4/5/6 sin mirar | Secciones 6 y 7 (CNN, DBN, autoencoder, RNN) |
 | **dom 6/12** | Secciones **4 a 6** (RAN, NFV, IoT) | Secciones 8 a 10 (GAN, Transformers, LLMs) |
-| **lun 7/12** | **Simulacro:** uno de los [ejercicios para practicar](#ejercicios-para-practicar) con reloj + 4 preguntas de la [sección 10](#10-preguntas-para-practicar-sin-mirar) | Las preguntas de tu TP2 |
-| **mar 8/12** | [No confundir](#8-no-confundir), [Ojo con esto](#9-ojo-con-esto-errores-típicos-y-de-las-ppts) y las preguntas de tu TP en voz alta | Un ✍️ de Naive Bayes, para no perder la mano (30 min) |
+| **lun 7/12** | 🆕 Leé [cómo lo resuelve la cátedra](#-cómo-lo-resuelve-la-cátedra-ppt-17-) y hacé el **ejercicio D**. Después, **simulacro:** uno de los [ejercicios para practicar](#ejercicios-para-practicar) con reloj + 4 preguntas de la [sección 10](#10-preguntas-para-practicar-sin-mirar) | Las preguntas de tu TP2 |
+| **mar 8/12** | [SD-WAN](#sd-wan-ppt-18-) (PPT 18), [No confundir](#8-no-confundir), [Ojo con esto](#9-ojo-con-esto-errores-típicos-y-de-las-ppts) y las preguntas de tu TP en voz alta | Un ✍️ de Naive Bayes, para no perder la mano (30 min) |
 | **mié 9/12** | 📝 **Parcial de Redes** | A la tarde: simulacro con reloj, No confundir y Ojo con esto |
 | **jue 10/12** | — | 📝 **Parcial de Ciencia de Datos** |
 
@@ -53,6 +54,86 @@
 ## 1. El ejercicio de dimensionamiento 🔴
 
 **Qué es:** te dan una empresa (sedes, empleados, servicios) y tenés que **proponer la red** y **calcular los enlaces**. No hay una única respuesta: se corrige **el método** y que **los supuestos estén escritos**.
+
+### 🎯 Cómo lo resuelve la cátedra (PPT 17) 🔴
+
+> La PPT 17 (*Dimensionamiento de una red corporativa*) es **un ejemplo resuelto completo**: es lo más parecido a lo que te van a pedir. Si el enunciado no da valores, usá **los de esta PPT** y **su formato de tablas**.
+
+**El escenario:** una empresa con **casa central en Buenos Aires (250 personas**, con el data center) y **4 sucursales**: Córdoba (100), Neuquén (80, con **operación industrial: SCADA**), Mendoza (40) y Rosario (40). En total, **510 personas en 5 sedes**. Servicios: VoIP, datos e Internet, videoconferencia, CRM, ERP, facturador, SCADA, monitoreo, archivos, bases de datos, acceso remoto y seguridad.
+
+**Paso 1 · Separar el tráfico en 4 grupos, cada uno con su prioridad:**
+
+| Grupo | Qué incluye | Prioridad | Qué necesita |
+| --- | --- | --- | --- |
+| **Corporativo (IT)** | CRM, ERP, facturador, archivos, bases de datos, gestión | **Alta** | Confiable y seguro |
+| **Industrial (OT)** | SCADA, PLC/RTU, HMI, telemetría, IIoT, alarmas | **Crítica** | **Baja latencia y alta disponibilidad** |
+| **Tiempo real** | VoIP, videoconferencia, video corporativo | **Alta** | **Latencia y *jitter*** controlados |
+| **Internet / Cloud** | Navegación, SaaS (Microsoft 365), actualizaciones | **Best effort** | **Salida local** en cada sede (*Internet breakout*) |
+
+**Paso 2 · Usuarios concurrentes por grupo.** No todos usan todo a la vez, y una misma persona usa varios servicios. En OT se cuentan **equipos** (PLC, RTU, sensores), no personas.
+
+| Sede | Personas | IT (≈ 50 %) | Tiempo real (≈ 15 %) | OT (equipos) | Internet (≈ 40 %) |
+| --- | --- | --- | --- | --- | --- |
+| Casa Central | 250 | 125 | 40 | 20–30 | 100 |
+| Córdoba | 100 | 50 | 15 | 8–10 | 40 |
+| Neuquén | 80 | 40 | 12 | 15–20 | 32 |
+| Mendoza / Rosario | 40 c/u | 20 | 6 | 4–5 | 16 |
+
+Los porcentajes no los dice la PPT: salen de dividir sus números, y sirven para usarlos con otra empresa.
+
+**Paso 3 · Tráfico por grupo (Mbps)**, con **los valores de la cátedra**:
+- **IT: 0,4 Mbps** por usuario concurrente;
+- **Internet / Cloud: 1,5 Mbps** por usuario concurrente;
+- **Tiempo real** (VoIP + video): **≈ 1 Mbps** por usuario concurrente (en la central, 30 Mbps para 40);
+- **OT:** una estimación por sede, de 3 a 15 Mbps (más en la sede industrial);
+- **Gestión y monitoreo:** un valor fijo de 2 a 5 Mbps.
+
+| Sede | IT | Tiempo real | OT | Internet | Gestión | **Total** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Casa Central | 125 × 0,4 = 50 | 30 | 10 | 100 × 1,5 = 150 | 5 | **245** |
+| Córdoba | 50 × 0,4 = 20 | 14 | 5 | 40 × 1,5 = 60 | 3 | **102** |
+| Neuquén | 40 × 0,4 = 16 | 12 | **15** | 32 × 1,5 = 48 | 3 | **94** |
+| Mendoza / Rosario | 20 × 0,4 = 8 | 6 | 3 | 16 × 1,5 = 24 | 2 | **43** |
+
+**Paso 4 · Enlaces.** Se suma un **30 % de reserva** y se separa **lo que viaja por la WAN** (IT + OT + tiempo real + gestión) de **lo que sale directo a Internet** en cada sede:
+
+| Sede | Total + 30 % | Tráfico por WAN | **Link WAN** | **Link Internet** (salida local) |
+| --- | --- | --- | --- | --- |
+| Casa Central | 319 | 95 | **500 Mbps** | 1–2 Gbps |
+| Córdoba | 133 | 42 | **100 Mbps** | 300–500 Mbps |
+| Neuquén | 122 | 46 | **100 Mbps** | 300–500 Mbps |
+| Mendoza / Rosario | 56 | 19 | **50–100 Mbps** | 200–300 Mbps |
+
+- **¿Por qué 500 Mbps de WAN en la central, si su tráfico propio es de 95?** Porque ahí está el **data center** y le llega la WAN de **todas** las sucursales: 95 + 42 + 46 + 19 + 19 = **221 Mbps** → + 30 % = 287 → al **80 % de uso**, 359 → el comercial siguiente es **500**. La PPT no muestra esta cuenta: es la forma de justificar su número.
+
+**Paso 5 · El diseño que propone:**
+- **Casa central:** el data center (CRM, ERP, facturador, bases de datos, **SCADA central**, DNS y DHCP, storage y backup), **2 firewalls y 2 switches core L3 en alta disponibilidad**, switches de acceso de **48 bocas PoE+** y APs.
+- **Cada sucursal:** **router** (WAN) → **firewall** → **switch L3 de distribución** → usuarios, VoIP, WiFi y dispositivos OT.
+- **WAN del operador** (MPLS o enlaces IP) y **salida a Internet local** en cada sede.
+- **Ruteo IPv4 + OSPF** entre las 5 sedes, con un **área única** al principio.
+- **VLAN** por tipo de tráfico y **separación IT / OT**: proteger los sistemas de control sin aislarlos de los servicios que necesitan.
+- **QoS** para voz, video y tráfico industrial.
+- **Sin SD-WAN de entrada**, pero con la red **preparada** para sumarlo (varios enlaces, segmentación y QoS ya resueltos).
+
+| Hardware | Central (250) | Córdoba (100) | Neuquén (80) | Mendoza / Rosario (40) |
+| --- | --- | --- | --- | --- |
+| Routers WAN | 2 | 2 | 2 | 1–2 |
+| Firewalls | 2 (HA) | 1–2 | 1–2 | 1 |
+| Switches core L3 | 2 | 2 | 2 | 1–2 |
+| Switches de acceso 48 bocas PoE+ | 8–10 | 3 | 2–3 | 1–2 |
+| APs WiFi | 20–30 | 8–12 | 6–10 | 4–6 |
+| Switches industriales (OT) | 2–4 | 1–2 | 2–4 | 1 |
+
+> 🔑 **Conclusiones de la cátedra:** dimensionar **por concurrencia, tráfico pico y margen de crecimiento** evita **sobredimensionar**. **TCP/IP con OSPF, VLAN y QoS** alcanza para una red corporativa **simple, robusta y escalable**. La **segmentación IT/OT** es fundamental donde hay industria. La **redundancia** va en los puntos críticos (core, firewalls y enlaces). Y la red de hoy **no tiene que limitar** lo que venga (SD-WAN, nube, IoT, edge).
+
+**Qué copiar de este ejemplo en el parcial:**
+1. las **tablas por grupo de tráfico** (concurrentes → Mbps → enlace);
+2. la **prioridad** de cada grupo;
+3. la **separación entre WAN e Internet**;
+4. que la central **suma a las sucursales**;
+5. el cierre con el **diseño**: equipos con redundancia, OSPF, VLAN, IT/OT y QoS.
+
+> ⚠️ **Ojo con los enlaces que elige la PPT:** el de **Internet es mucho más grande que la cuenta** (la central calcula 150 Mbps de Internet y propone 1–2 Gbps), y la lámina del diseño da **rangos distintos** para los mismos enlaces (la WAN de Córdoba es de 100 Mbps en una lámina y de 100–200 en la otra). Si elegís un enlace muy por encima del cálculo, **justificalo** (crecimiento, nube, Internet barata); si no, quedate con el comercial siguiente a tu cuenta.
 
 ### El método completo en 8 pasos
 
@@ -70,17 +151,17 @@ flowchart TD
 | Paso | Qué decidir | Lo que suma puntos |
 | --- | --- | --- |
 | **1 · Relevar** | Sedes y distancias, personas por sede, **servicios** (datos, ERP, voz, video, cámaras, backups), qué es **crítico**, cuánto crece | Escribir los **supuestos** que faltan en el enunciado |
-| **2 · Ancho de banda** | **Consumo unitario × cantidad × simultaneidad**, por servicio. Sumar, **+20 a 30 % de margen**, **redondear para arriba** al enlace comercial | Simultaneidad explícita (no todos usan todo a la vez) · **bits, no bytes** · enlace **simétrico** |
-| **3 · WAN** | **MPLS**, **VPN IP** o **SD-WAN** ([sección 2](#mpls-vs-vpn-ip-vs-sd-wan-)). Topología **estrella** (todas a la central) o **malla parcial** | **Respaldo**: segundo enlace de **otro proveedor** por **otro camino** |
+| **2 · Ancho de banda** | Agrupar por **tipo de tráfico** (IT, OT, tiempo real, Internet), como la PPT 17. **Consumo unitario × cantidad × simultaneidad**, por grupo o servicio. Sumar, **+20 a 30 % de margen**, **redondear para arriba** al enlace comercial | Simultaneidad explícita (no todos usan todo a la vez) · **bits, no bytes** · enlace **simétrico** |
+| **3 · WAN** | **MPLS**, **VPN IP** o **SD-WAN** ([sección 2](#mpls-vs-vpn-ip-vs-sd-wan-)). Topología **estrella** (todas a la central) o **malla parcial** | **Respaldo**: segundo enlace de **otro proveedor** por **otro camino** · la PPT 17 arranca **sin SD-WAN** (OSPF, VLAN y QoS) y deja la red preparada para sumarlo |
 | **4 · LAN** | **Cat 6A** a los puestos (90 m + cordones = 100 m), switches **PoE+**, **fibra** entre pisos y edificios | Fibra **multimodo OM4/OM5** dentro del edificio, **monomodo OS2** entre edificios a km |
 | **5 · WiFi** | **Primero capacidad, después cobertura**: APs según la gente, **2 cables Cat 6A** por AP | Tabla de APs por ocupación · WiFi 6/6E/7 · **VLAN de invitados** |
 | **6 · IP y ruteo** | Una **VLAN y subred por servicio** (datos, voz, cámaras, WiFi, invitados, gestión). Ruteo entre sedes | Plan de direcciones **ordenado** (el número de sede en la IP) · **OSPF** adentro, **BGP** solo si hay dos ISP con AS propio |
-| **7 · QoS y seguridad** | **Prioridad a la voz**, después video y aplicaciones críticas. Firewall, segmentación | Marcar en la LAN (DSCP) y respetarlo en MPLS (bits **EXP/TC**) |
+| **7 · QoS y seguridad** | **Prioridad a la voz** y al tráfico **industrial (OT)**, después video y aplicaciones críticas. Firewall, segmentación y **separación IT / OT** | Marcar en la LAN (DSCP) y respetarlo en MPLS (bits **EXP/TC**) |
 | **8 · Data center** | Dónde viven los servidores. **Tier** según cuánto puede parar | Tier III si **no puede parar por mantenimiento**; IV si tampoco ante fallas |
 
 ### Valores de referencia
 
-Son **típicos de la industria**. Si el enunciado da otros, **usá los del enunciado**.
+Son **típicos de la industria**. Si el enunciado da otros, **usá los del enunciado**. Los **de la cátedra** están [arriba](#-cómo-lo-resuelve-la-cátedra-ppt-17-): **0,4 Mbps** por usuario en IT, **1,5 Mbps** en Internet, **≈ 1 Mbps** en tiempo real y **30 %** de reserva.
 
 | Servicio | Consumo típico |
 | --- | --- |
@@ -89,8 +170,8 @@ Son **típicos de la industria**. Si el enunciado da otros, **usá los del enunc
 | Telefonía IP | **~87 kbps** por llamada con G.711 (64 kbps de voz + cabeceras) · ~31 kbps con G.729 |
 | Videoconferencia HD | **1,5 a 3 Mbps** por participante |
 | Cámara 1080p (H.264) | **2 a 4 Mbps** por cámara |
-| Simultaneidad típica | **50 a 70 %** de los usuarios activos · **1 de cada 4** hablando por teléfono |
-| Margen | **20 a 30 %** para picos y crecimiento |
+| Simultaneidad típica | **50 a 70 %** de los usuarios activos · **1 de cada 4** hablando por teléfono · PPT 17: **50 %** en IT, **15 %** en tiempo real, **40 %** en Internet |
+| Margen | **20 a 30 %** para picos y crecimiento (la PPT 17 usa **30 %**) |
 | Enlaces comerciales | 10, 20, 50, 100, 200, 300, 500 Mbps, 1 Gbps |
 
 ### Criterios y cuentas que suman puntos 🔴
@@ -101,7 +182,7 @@ Son los que usa un diseño completo (como el del TP de la cursada). Escribí **c
 | --- | --- | --- |
 | **Utilización máxima del 80 %** | Enlace ≥ (tráfico × margen) / **0,8**, y el comercial siguiente. Deja lugar a ráfagas y a las colas de QoS | 34,5 Mbps: un enlace de 30 quedaría al **115 %**; uno de 50, al **69 %** → **50** |
 | **Concurrencia por grupo de tráfico** | Cada servicio tiene su porcentaje de uso simultáneo, aplicado a **su** base (puestos con PC, operarios, teléfonos) | Corporativo 50 % de las PC · voz 10 % de los teléfonos (un call center, 70 %) · videoconferencia 10 % |
-| **Separar WAN de Internet** | **Salida centralizada:** todo pasa por la WAN al firewall central (más control, WAN más grande). **Salida local:** cada sede sale a Internet y la WAN solo lleva lo que va al DC. Decí cuál elegís | El ✍️ de abajo usa salida centralizada |
+| **Separar WAN de Internet** | **Salida centralizada:** todo pasa por la WAN al firewall central (más control, WAN más grande). **Salida local:** cada sede sale a Internet y la WAN solo lleva lo que va al DC. Decí cuál elegís | **La PPT 17 usa salida local.** El ✍️ de abajo usa salida centralizada |
 | **Internet como respaldo de la WAN** | Si cae el MPLS, lo crítico pasa por **IPsec sobre Internet**: el acceso a Internet = su tráfico propio + lo crítico de la WAN (con margen) | Navegación 54,6 + crítico 18,9 = 73,5 → **100 Mbps** |
 | **La voz, con la cuenta** | G.711 con paquetes de 20 ms = **50 paquetes/s** de **218 bytes** (160 de voz + 12 RTP + 8 UDP + 20 IP + 18 Ethernet) | 50 × 218 × 8 = **87,2 kbps** por llamada |
 | **Cámaras con grabación local (NVR)** | Por la WAN solo viaja lo que se mira **en vivo** o una grabación consultada | Mandar todas las cámaras a la central multiplica el enlace sin aportar nada |
@@ -124,7 +205,7 @@ Son los que usa un diseño completo (como el del TP de la cursada). Escribí **c
 - 1 de cada 4 empleados hablando por teléfono a la vez, con G.711 (87 kbps);
 - videoconferencias HD a 2 Mbps cada una;
 - cámaras de 2 Mbps; 4 por sucursal grande y 2 en la chica;
-- **salida a Internet centralizada**: todo el tráfico de las sucursales pasa por la WAN hasta el firewall del data center;
+- **salida a Internet centralizada**: todo el tráfico de las sucursales pasa por la WAN hasta el firewall del data center (la PPT 17 usa **salida local**: las dos valen si lo escribís);
 - 25 % de margen.
 
 **Paso 2 · Ancho de banda de cada sucursal**
@@ -427,6 +508,34 @@ Llevar funciones de red que eran **hardware propietario** (router, firewall, bal
 >
 > 🎯 **"NFV y SD-WAN" (final 06/07/26):** SD-WAN es una WAN con ruteo y políticas **por software** desde un **controlador central**, sobre varios enlaces (MPLS, Internet, 4G/5G). Es una **aplicación directa de NFV** (router, firewall y VPN como software en el borde) **y de SDN** (control centralizado).
 
+### SD-WAN (PPT 18) 🔴
+
+**Qué es:** aplicar **SDN a la WAN**. **Separa la lógica de control** (por dónde va cada tráfico) **de la infraestructura de transporte**: una misma WAN usa **a la vez** MPLS, Internet, fibra y 4G/5G, y decide con **políticas centralizadas**.
+
+| | **Underlay** | **Overlay** |
+| --- | --- | --- |
+| Qué es | La infraestructura **física** de transporte | La red **lógica** armada encima, con túneles |
+| Ejemplos | MPLS, Internet, fibra, 4G/5G, Ethernet, banda ancha | Ruteo, segmentación, políticas, seguridad, QoS |
+
+**El cambio clave: del ruteo por destino al ruteo por políticas.**
+- **Ruteo tradicional:** IP destino → tabla de ruteo → *next hop* → interfaz. Una videollamada y una descarga hacia el mismo destino **van por el mismo camino**.
+- **SD-WAN:** aplicación, usuario, destino y rendimiento → **política** → **selección del camino** → forwarding.
+- **No elimina el ruteo IP:** le suma **una capa de decisión arriba**.
+- La red pasa de **device-centric** (configurar router por router) a **policy-centric** (definir el comportamiento una vez y distribuirlo).
+
+**Qué hace:**
+- **Application networking:** distingue el tráfico por aplicación. Voz → baja latencia y *jitter* · video → ancho de banda · ERP → disponibilidad · backup → menor prioridad.
+- **Selección dinámica de caminos:** mide **latencia, *jitter*, pérdida, disponibilidad y ancho de banda** de cada enlace.
+- **SLA routing:** umbrales por aplicación (por ejemplo, voz con latencia < X, *jitter* < Y y pérdida < Z). Si un enlace deja de cumplirlos, el tráfico pasa a otro. El ruteo ya no mira solo **si se llega**, sino **con qué calidad**.
+- **Segmentación:** varias redes lógicas aisladas sobre la misma física (corporativa, voz, invitados, IoT), cada una con sus políticas.
+- **Gestión centralizada:** configuración consistente, automatización, cambios masivos y monitoreo.
+
+**Ejemplo de la PPT:** una sucursal con **MPLS + Internet + 5G**. La voz va por el camino con **menos *jitter***, el video por el de **más capacidad**, el ERP por el que **cumpla el SLA**, el backup por **Internet** y lo crítico por **MPLS**. Distintos flujos usan **caminos distintos al mismo tiempo**.
+
+**Hacia dónde va** (cierre de la PPT): redes con **IA** que se optimizan solas, **predicen fallas**, se **autorreparan** (*self-healing*) y detectan amenazas, hasta llegar a **redes autónomas**: el operador define objetivos y la IA decide cómo cumplirlos (*Network as Code* + IA).
+
+> 🎯 **Si te lo preguntan:** "SD-WAN aplica SDN a la WAN: separa el **underlay** (los enlaces físicos: MPLS, Internet, 5G) del **overlay** (túneles, políticas y segmentación). El camino ya no depende solo del destino: se elige **por aplicación y según el estado de cada enlace** (latencia, *jitter*, pérdida), con umbrales de **SLA**. Se administra **centralizado, por políticas**."
+
 ### Edge, fog y cloud 🔴
 
 | Nivel | Qué hace |
@@ -529,6 +638,8 @@ Llevar funciones de red que eran **hardware propietario** (router, firewall, bal
 | El hipervisor es la capa de orquestación | El hipervisor **virtualiza**; la orquestación es otra capa (NFVO, Kubernetes) |
 | "EtherNet/IP" = Ethernet + IP (PPT de IoT) | **EtherNet/IP** es **otro protocolo industrial** (CIP sobre Ethernet), competidor de PROFINET |
 | Modbus es seguro | **No tiene autenticación ni cifrado** propios |
+| SD-WAN reemplaza el ruteo IP | **No**: el ruteo sigue; SD-WAN suma una **capa de políticas** encima (PPT 18) |
+| Copiar los enlaces de Internet de la PPT 17 (1–2 Gbps para 150 Mbps calculados) | Son **mucho más grandes que la cuenta** y cambian entre láminas. Si vas muy por encima del cálculo, **justificalo** |
 
 ---
 
@@ -544,6 +655,9 @@ Llevar funciones de red que eran **hardware propietario** (router, firewall, bal
 
 **Ejercicio C.** Un piso de oficinas de **35 m × 35 m** con **150 personas**: ¿cuántos APs y qué cableado?
 > **Pista de corrección:** por **capacidad**, 126 a 200 personas → **9 APs**. Por cobertura, celdas de 18,3 m → 2 × 2 = 4 celdas: **manda la capacidad**. **2 Cat 6A** por AP, **PoE+**, APs **WiFi 6/6E**, survey predictivo y después físico.
+
+**Ejercicio D (el de la cátedra).** Rehacé **sin mirar** la sede de **Neuquén** de la PPT 17: **80 personas** y operación industrial (**SCADA**). Usuarios concurrentes por grupo, Mbps, total, + 30 %, enlace WAN y enlace de Internet. Después, el diseño de la sede.
+> **Pista de corrección:** IT 40 × 0,4 = 16 · tiempo real 12 · OT 15 · Internet 32 × 1,5 = 48 · gestión 3 → **94 Mbps** → + 30 % ≈ **122**. Por la WAN viajan 16 + 12 + 15 + 3 = **46 Mbps** → al 80 % de uso, ~ 75 → **100 Mbps**. Internet sale **local** (48 + 30 % ≈ 62 → 100 Mbps como mínimo; la PPT propone 300–500). Diseño: router → firewall → switch L3, **switches industriales** para OT, **SCADA con prioridad crítica**, **IT y OT en VLAN separadas** con firewall entre ellas.
 
 ### Teoría
 
@@ -575,6 +689,11 @@ Llevar funciones de red que eran **hardware propietario** (router, firewall, bal
 17. 🎯 LoRa vs. LoRaWAN. IoT vs. IIoT.
 18. Modbus vs. HART. ¿Por qué PROFINET es determinístico?
 19. MQTT vs. OPC UA.
+
+**SD-WAN**
+20. 🎯 ¿Qué es SD-WAN? **Underlay vs. overlay**.
+21. ¿En qué cambia el forwarding respecto del ruteo tradicional? ¿Elimina el ruteo IP?
+22. ¿Qué es el **SLA routing**? Dá un ejemplo con una sucursal que tiene MPLS, Internet y 5G.
 
 ---
 
