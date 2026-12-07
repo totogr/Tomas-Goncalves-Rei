@@ -23,6 +23,7 @@ Material de **terceros** (otros alumnos de la cátedra Volpi / Giorgi / Llasat),
   - un repo de la cátedra Volpi de 1C 2026 trae el `.docx` de modelos de parcial y la recopilación de finales: son **idénticos** a los que ya están en `Parciales y finales anteriores/`;
   - otro repo de la cátedra Volpi de 1C 2026 solo enlaza a la misma Notion que ya está guardada;
   - el resto son de la **cátedra Hamelin** (otra cátedra, con TPs de protocolos y SDN) o de cursadas viejas.
+- **Un repo de alumnos de la cátedra Volpi de 2C 2026 (revisado en diciembre de 2026):** trae las consignas de **13 fechas de final** (1C 2025 a 1C 2026) y de los parciales de 2C 2025 a 2C 2026. No se copiaron los PDFs: las consignas, resumidas y con respuesta propia, están en [Preguntas de final resueltas](../Gu%C3%ADas%20de%20estudio/Preguntas%20de%20final%20resueltas.md). Su TP no se usó (tiene los datos del grupo). Sus PPTs son las de la cursada, más dos que acá no están: **Dimensionamiento de una red** y **SD-WAN**.
 
 ## Ojo: cosas que estas fuentes dicen mal o distinto
 

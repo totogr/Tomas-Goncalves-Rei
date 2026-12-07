@@ -132,7 +132,7 @@ flowchart LR
 - Transporte de voz y video con **prioridad garantizada**.
 - Conexión de sucursales a data centers.
 
-> 🔑 **Metro Ethernet + MPLS es la combinación típica del ISP corporativo:** vos como cliente ves un cable Ethernet común; abajo el operador lo mete en su nube MPLS que lo lleva encriptado y con QoS al otro extremo.
+> 🔑 **Metro Ethernet + MPLS es la combinación típica del ISP corporativo:** vos como cliente ves un cable Ethernet común; abajo el operador lo mete en su nube MPLS, que lo lleva aislado del tráfico de otros clientes (etiquetas y VRF, **sin cifrar**) y con QoS al otro extremo.
 
 ---
 

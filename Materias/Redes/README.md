@@ -38,7 +38,7 @@ Las PPTs son de la cátedra (Ing. Marcelo E. Volpi, Ing. Lucas Giorgi, Ing. Vane
 
 > Las PPTs con sufijo **`b`** son las versiones ampliadas de la cursada 2026. La **`08b`** (clase #9) trae por primera vez el material de **Sistemas Autónomos, BGP y OSPF**, que antes solo estaba en el resumen de [`Resúmenes/`](Res%C3%BAmenes/). La **`11b`** (clase #10) es la de **Protocolos de capa 4 (TCP y UDP)**, y la **`12`** (clase #11) la de **Protocolos de capas 5, 6 y 7**. La **`10b`** (clase #16) amplía NFV: planos de gestión, control y datos, MANO, edge/fog y NFV con IA.
 
-> 🎓 **Final:** entra todo el programa (01 a 16). Para estudiar: [Preguntas de final resueltas](Gu%C3%ADas%20de%20estudio/Preguntas%20de%20final%20resueltas.md).
+> 🎓 **Final:** entra todo el programa (01 a 16). Para estudiar: [Preguntas de final resueltas](Gu%C3%ADas%20de%20estudio/Preguntas%20de%20final%20resueltas.md), con las 13 fechas de final de 1C 2025 a 1C 2026 agrupadas por tema y con respuesta corta.
 
 ## Estructura
 

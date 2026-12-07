@@ -31,7 +31,7 @@ Guías pensadas para **llegar a cada clase con el tema leído y entendido a gran
 
 **[Resumen para el segundo parcial](Resumen%20para%20el%20segundo%20parcial.md)** — **la versión completa**. La cátedra avisó que el segundo parcial es **un mini dimensionamiento de una red**: el resumen arranca con el método en 8 pasos y una empresa con 3 sucursales resuelta de punta a punta (ancho de banda, WAN, LAN, WiFi, IP y QoS). Después condensa **MPLS, WiFi, RAN, NFV e IoT**, con ejercicios de diseño para practicar.
 
-**[Preguntas de final resueltas](Preguntas%20de%20final%20resueltas.md)**: los finales del 01/07/26 y 06/07/26 y todas las preguntas de final que circulan, con respuesta modelo, qué priorizar y los errores de las resoluciones que andan dando vueltas. Entra **todo el programa**: lo del parcial más **MPLS (14), WiFi (15), RAN (16), NFV ampliado (10) e IoT (13)**.
+**[Preguntas de final resueltas](Preguntas%20de%20final%20resueltas.md)**: **13 fechas de final** (1C 2025 a 1C 2026) y todas las preguntas que circulan, **agrupadas por tema** con una **respuesta corta y directa**, cuántas veces salió cada una (la cátedra **repite finales**), todos los ejercicios de Hamming resueltos (incluidos los de **5 bits**) y los errores de las resoluciones que andan dando vueltas. Entra **todo el programa**: lo del parcial más **MPLS (14), WiFi (15), RAN (16), NFV ampliado (10) e IoT (13)**.
 
 ### 🎯 Para el primer parcial
 
