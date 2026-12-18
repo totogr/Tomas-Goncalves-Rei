@@ -1,0 +1,17 @@
+# Datos y modelos: no se versionan (ver README)
+tp*/data/
+tp*/models/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*

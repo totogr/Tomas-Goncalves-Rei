@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Tests del dominio
+        run: npm test --if-present
+
+# Nota: no corremos "next build" acá a proposito.
+# Vercel ya lo hace en cada push y en cada PR, con las variables de entorno
+# cargadas. Duplicarlo en CI obligaria a meter secrets en GitHub sin ganar nada.
+#
+# Lo que si vale la pena verificar acá es /lib/dominio: son funciones puras,
+# no necesitan base de datos, y son la parte donde un error pasa desapercibido
+# porque el resultado es un numero que parece razonable.

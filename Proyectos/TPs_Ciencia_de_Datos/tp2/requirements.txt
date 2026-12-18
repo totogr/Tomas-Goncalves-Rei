@@ -1,0 +1,19 @@
+# TP2 - TA047 Ciencia de Datos - Grupo 13
+#
+# Base comun con el TP1, mas gensim para Word2Vec y FastText. Las librerias de la red neuronal
+# (por ejemplo torch, transformers) se agregan con version fija
+# cuando el grupo decida cuales usar. Probado con Python 3.13.
+pandas==3.0.5
+numpy==2.5.2
+scipy==1.18.1
+matplotlib==3.11.1
+seaborn==0.13.2
+scikit-learn==1.9.0
+xgboost==3.4.1
+gensim==4.4.0
+jupyter==1.1.1
+joblib==1.6.0
+# Red neuronal (tp2.RedMLP). En CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+# BETO (modelos de Tomas, Nicolas, Rodrigo y los ensambles que lo usan). Misma version con la que se entrenaron.
+transformers==5.22.1

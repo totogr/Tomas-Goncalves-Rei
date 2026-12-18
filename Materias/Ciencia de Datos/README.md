@@ -14,6 +14,7 @@ Los profesores van subiendo material clase a clase (slides y archivos) en **Clas
 | [`Guías de Ejercicios/`](Gu%C3%ADas%20de%20Ejercicios/) | Guías de ejercicios por tema (Pandas). |
 | [`Bibliografia/`](Bibliografia/) | Libros de referencia de la materia (Machine Learning con Scikit-Learn, Keras y TensorFlow). |
 | [`Material extra/`](Material%20extra/) | Material de terceros: parciales de años anteriores de la cátedra, apuntes y resúmenes de otros alumnos (con su fuente). Lo que sirve se vuelca, revisado, en las guías y el resumen. |
+| [Trabajos prácticos](../../Proyectos/TPs_Ciencia_de_Datos/) | Los TPs del grupo (TP1: EDA, regresión y Kaggle; TP2: sentimiento con BETO), en `Proyectos/` y en el repo [tps-ciencia-de-datos](https://github.com/totogr/tps-ciencia-de-datos). |
 | `Calendario 2do 2026.xlsx` | Calendario del cuatrimestre con fechas de clases y evaluaciones (versión de octubre: el **parcial pasó al jueves 29/10** por el paro del 15/10). ⚠️ La versión del Drive cambió el 17/11: **paro el 17/11**, **recuperatorio el jueves 26/11**, teóricas finales *ML + LLMs* (24/11) y *LLMs + RAG* (01/12), cierre de cursada el 03/12. **El 2.º recuperatorio se toma junto con la 1.ª fecha de final.** |
 
 ## Estructura

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+  Un solo tema, claro.
+  La demo se presenta en proyector y la ve todo el grupo en maquinas distintas:
+  conviene que se vea igual en todas, asi que no seguimos el modo oscuro del
+  sistema operativo.
+
+  OJO con lo que habia aca antes. create-next-app deja esto:
+
+      @media (prefers-color-scheme: dark) { :root { --foreground: #ededed } }
+      body { color: var(--foreground) }
+
+  Esa regla de `body` esta FUERA de toda @layer, y en CSS moderno lo que no esta
+  en capa le gana a lo que si lo esta. Las utilidades de Tailwind v4 viven en
+  @layer utilities, asi que `text-slate-900` perdia contra ella. Con el sistema
+  en modo oscuro, cada celda sin color propio heredaba #ededed sobre tarjetas
+  blancas: contraste 1.1:1, ilegible.
+
+  Por eso todo lo de abajo va dentro de @layer base.
+*/
+
+:root {
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Cada pantalla aparece con un fundido corto (app/template.tsx). */
+  --animate-aparecer: aparecer 200ms ease-out both;
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Los importes se leen en columna: que todos los digitos ocupen lo mismo. */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Que los campos no hereden fuentes raras del navegador. */
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /*
+    Los numeros se escriben a mano: sin las flechitas para sumar de a uno.
+    (La rueda del mouse la frena SinRuedaEnNumeros.)
+  */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+/* Si el sistema pide menos movimiento, nada se anima. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

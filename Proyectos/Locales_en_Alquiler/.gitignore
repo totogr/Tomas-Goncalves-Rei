@@ -1,0 +1,41 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# build de Next
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# variables de entorno
+# .env.example SI se commitea, todo el resto NO
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# tests
+/coverage
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# sistema operativo
+.DS_Store
+Thumbs.db
+
+# editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# claude code (config local de cada uno)
+.claude/settings.local.json
+.claude/launch.json

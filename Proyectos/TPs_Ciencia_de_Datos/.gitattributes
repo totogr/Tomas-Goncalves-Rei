@@ -1,0 +1,18 @@
+# Normalización de finales de línea.
+# En el repositorio se guarda siempre LF y en cada checkout git escribe el formato
+# nativo del sistema operativo. Evita que aparezcan como "modificados" archivos que
+# nadie tocó cuando en el grupo se mezclan Windows con macOS o Linux.
+* text=auto
+# Las notebooks son JSON generado por herramientas: se fuerza LF para que el diff
+# sea estable sin importar en qué máquina se ejecutaron.
+*.ipynb text eol=lf
+# Datasets: se tratan como binarios para que git no intente diffear ni normalizar
+# archivos de varios MB. Se guardan byte a byte tal como los genera pandas.
+*.csv binary
+# Excepción: el registro de submissions del TP2 es texto que editamos todos en ramas
+# distintas. Se diffea y se mergea línea por línea, así los conflictos se resuelven
+# quedándose con las filas de los dos lados.
+tp2/submissions/registro.csv text diff merge
+tp2/models/tp2_red_neuronal_beto_rodrigo.joblib filter=lfs diff=lfs merge=lfs -text
+tp2/models/tp2_ensamble_stacking_rodrigo.joblib filter=lfs diff=lfs merge=lfs -text
+tp2/models/tp2_ensamble_voting_rodrigo.joblib filter=lfs diff=lfs merge=lfs -text
